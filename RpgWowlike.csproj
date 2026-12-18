@@ -5,4 +5,8 @@
     <RootNamespace>RpgWowlike</RootNamespace>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- The test project builds on its own (dotnet test tests/RpgWowlike.Core.Tests). -->
+    <Compile Remove="tests/**" />
+  </ItemGroup>
 </Project>
