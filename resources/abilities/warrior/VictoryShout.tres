@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/Game/Data/AbilityDefinition.cs" id="1_ability"]
+
+[resource]
+script = ExtResource("1_ability")
+Id = "victory_shout"
+DisplayName = "Grito de Vitória"
+Description = "Recupera 25% da sua vida máxima."
+IconColor = Color(0.25, 0.65, 0.3, 1)
+IconText = "GV"
+CooldownSeconds = 30.0
+MaxRange = 0.0
+Effect = 3
+EffectValue = 25.0

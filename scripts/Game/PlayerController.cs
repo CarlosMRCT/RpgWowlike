@@ -6,6 +6,7 @@ namespace RpgWowlike.Game;
 /// Player movement: WASD relative to the camera's horizontal angle, gravity and jump.
 /// The character turns to face the camera direction while moving or while the
 /// camera is being rotated, so A/D strafe like WoW with the right mouse button held.
+/// During a charge the player's input is ignored and the body rushes to the target.
 /// </summary>
 public partial class PlayerController : CharacterBody3D
 {
@@ -14,8 +15,17 @@ public partial class PlayerController : CharacterBody3D
     [Export] public float JumpVelocity { get; set; } = 5f;
     [Export] public float TurnSpeed { get; set; } = 12f;
 
+    /// <summary>A charge that has not reached its target after this long gives up (stuck on a wall).</summary>
+    [Export] public float MaxChargeSeconds { get; set; } = 1.5f;
+
+    public bool IsCharging => _chargeTarget != null;
+
     private ThirdPersonCamera _camera = null!;
     private float _gravity;
+    private Node3D? _chargeTarget;
+    private float _chargeSpeed;
+    private float _chargeStopDistance;
+    private float _chargeElapsed;
 
     public override void _Ready()
     {
@@ -26,6 +36,12 @@ public partial class PlayerController : CharacterBody3D
     public override void _PhysicsProcess(double delta)
     {
         float dt = (float)delta;
+        if (IsCharging)
+        {
+            ProcessCharge(dt);
+            return;
+        }
+
         Vector3 velocity = Velocity;
 
         if (!IsOnFloor())
@@ -57,5 +73,46 @@ public partial class PlayerController : CharacterBody3D
             float weight = 1f - Mathf.Exp(-TurnSpeed * dt);
             Rotation = new Vector3(0f, Mathf.LerpAngle(Rotation.Y, yaw, weight), 0f);
         }
+    }
+
+    /// <summary>Rushes towards the target until within <paramref name="stopDistance"/> meters.</summary>
+    public void StartCharge(Node3D target, float speed, float stopDistance)
+    {
+        _chargeTarget = target;
+        _chargeSpeed = speed;
+        _chargeStopDistance = stopDistance;
+        _chargeElapsed = 0f;
+    }
+
+    private void ProcessCharge(float dt)
+    {
+        _chargeElapsed += dt;
+        Node3D? target = _chargeTarget;
+        if (target == null || !IsInstanceValid(target) || !target.Visible || _chargeElapsed > MaxChargeSeconds)
+        {
+            StopCharge();
+            return;
+        }
+
+        Vector3 toTarget = target.GlobalPosition - GlobalPosition;
+        toTarget.Y = 0f;
+        if (toTarget.Length() <= _chargeStopDistance)
+        {
+            StopCharge();
+            return;
+        }
+
+        Vector3 direction = toTarget.Normalized();
+        // Do not overshoot: on the last frame move only what is left.
+        float speed = Mathf.Min(_chargeSpeed, (toTarget.Length() - _chargeStopDistance) / dt);
+        Velocity = new Vector3(direction.X * speed, Velocity.Y - _gravity * dt, direction.Z * speed);
+        Rotation = new Vector3(0f, Mathf.Atan2(-direction.X, -direction.Z), 0f);
+        MoveAndSlide();
+    }
+
+    private void StopCharge()
+    {
+        _chargeTarget = null;
+        Velocity = new Vector3(0f, Velocity.Y, 0f);
     }
 }

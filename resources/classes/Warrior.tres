@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ClassDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/Game/Data/ClassDefinition.cs" id="1_class"]
+[ext_resource type="Script" path="res://scripts/Game/Data/AbilityDefinition.cs" id="2_ability"]
+[ext_resource type="Resource" path="res://resources/abilities/warrior/HeroicStrike.tres" id="3_heroic_strike"]
+[ext_resource type="Resource" path="res://resources/abilities/warrior/Charge.tres" id="4_charge"]
+[ext_resource type="Resource" path="res://resources/abilities/warrior/VictoryShout.tres" id="5_victory_shout"]
+
+[resource]
+script = ExtResource("1_class")
+DisplayName = "Guerreiro"
+MaxHealth = 200
+ResourceDisplayName = "Fúria"
+ResourceColor = Color(0.78, 0.12, 0.1, 1)
+ResourceMax = 100.0
+ResourceStart = 0.0
+GainPerDamageDealt = 0.5
+GainPerDamageTaken = 1.0
+InCombatPerSecond = 0.0
+OutOfCombatPerSecond = -2.0
+MinDamage = 8
+MaxDamage = 12
+SwingSeconds = 2.0
+MeleeRange = 3.0
+GlobalCooldownSeconds = 1.5
+Abilities = Array[ExtResource("2_ability")]([ExtResource("3_heroic_strike"), ExtResource("4_charge"), ExtResource("5_victory_shout")])
