@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Material_walls"]
+albedo_color = Color(0.85, 0.78, 0.62, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_walls"]
+material = SubResource("Material_walls")
+size = Vector3(6, 3.5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_walls"]
+size = Vector3(6, 3.5, 5)
+
+[sub_resource type="StandardMaterial3D" id="Material_roof"]
+albedo_color = Color(0.55, 0.22, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_roof_low"]
+material = SubResource("Material_roof")
+size = Vector3(7, 0.6, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_roof_low"]
+size = Vector3(7, 0.6, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_roof_high"]
+material = SubResource("Material_roof")
+size = Vector3(5, 0.6, 4)
+
+[sub_resource type="StandardMaterial3D" id="Material_door"]
+albedo_color = Color(0.35, 0.22, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+material = SubResource("Material_door")
+size = Vector3(1.2, 2.2, 0.1)
+
+[node name="House" type="StaticBody3D"]
+
+[node name="Walls" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+mesh = SubResource("BoxMesh_walls")
+
+[node name="WallsShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("BoxShape3D_walls")
+
+[node name="RoofLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
+mesh = SubResource("BoxMesh_roof_low")
+
+[node name="RoofLowShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
+shape = SubResource("BoxShape3D_roof_low")
+
+[node name="RoofHigh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+mesh = SubResource("BoxMesh_roof_high")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 2.55)
+mesh = SubResource("BoxMesh_door")
