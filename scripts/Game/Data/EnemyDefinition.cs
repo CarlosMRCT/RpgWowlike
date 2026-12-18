@@ -9,6 +9,9 @@ namespace RpgWowlike.Game.Data;
 [GlobalClass]
 public partial class EnemyDefinition : Resource
 {
+    /// <summary>Stable id of this enemy kind, used by quest objectives ("kill 5 goblin").</summary>
+    [Export] public string TypeId { get; set; } = "enemy";
+
     /// <summary>Name shown above the enemy and in the target frame.</summary>
     [Export] public string DisplayName { get; set; } = "Inimigo";
 
