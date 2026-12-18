@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/Game/PlayerController.cs" id="1_player"]
 [ext_resource type="Script" path="res://scripts/Game/ThirdPersonCamera.cs" id="2_camera"]
+[ext_resource type="Script" path="res://scripts/Game/Targeting/PlayerTargeting.cs" id="3_targeting"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TargetFrame.tscn" id="4_target_frame"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -57,3 +59,11 @@ margin = 0.2
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
 current = true
 fov = 70.0
+
+[node name="Targeting" type="Node" parent="." node_paths=PackedStringArray("TargetFrame")]
+script = ExtResource("3_targeting")
+TargetFrame = NodePath("../HUD/TargetFrame")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TargetFrame" parent="HUD" instance=ExtResource("4_target_frame")]
