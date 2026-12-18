@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_definition")
+TypeId = "goblin"
 DisplayName = "Goblin"
 MaxHealth = 60
 MoveSpeed = 1.5

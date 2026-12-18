@@ -52,6 +52,9 @@ public partial class PlayerCombat : Node
 
     public bool IsAlive => !Health.IsDead;
 
+    /// <summary>Fired when the player's damage kills an enemy (quests count these).</summary>
+    public event Action<Enemy>? KilledEnemy;
+
     /// <summary>The player's body in the world.</summary>
     public Node3D Body => _controller;
 
@@ -215,6 +218,10 @@ public partial class PlayerCombat : Node
         }
 
         Resource.OnDamageDealt(applied);
+        if (!target.IsAlive)
+        {
+            KilledEnemy?.Invoke(target);
+        }
 
         // Heroic Strike hits show bigger and in yellow.
         Color color = swing.IsEmpowered ? new Color(1f, 0.85f, 0.2f) : Colors.White;
