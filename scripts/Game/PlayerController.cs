@@ -7,6 +7,7 @@ namespace RpgWowlike.Game;
 /// The character turns to face the camera direction while moving or while the
 /// camera is being rotated, so A/D strafe like WoW with the right mouse button held.
 /// During a charge the player's input is ignored and the body rushes to the target.
+/// While dead the body does not move at all.
 /// </summary>
 public partial class PlayerController : CharacterBody3D
 {
@@ -19,6 +20,8 @@ public partial class PlayerController : CharacterBody3D
     [Export] public float MaxChargeSeconds { get; set; } = 1.5f;
 
     public bool IsCharging => _chargeTarget != null;
+
+    public bool IsDead { get; private set; }
 
     private ThirdPersonCamera _camera = null!;
     private float _gravity;
@@ -36,6 +39,11 @@ public partial class PlayerController : CharacterBody3D
     public override void _PhysicsProcess(double delta)
     {
         float dt = (float)delta;
+        if (IsDead)
+        {
+            return;
+        }
+
         if (IsCharging)
         {
             ProcessCharge(dt);
@@ -75,6 +83,24 @@ public partial class PlayerController : CharacterBody3D
         }
     }
 
+    /// <summary>Stops all movement until <see cref="Respawn"/>.</summary>
+    public void Die()
+    {
+        IsDead = true;
+        StopCharge();
+        Velocity = Vector3.Zero;
+    }
+
+    /// <summary>Teleports to <paramref name="position"/> facing <paramref name="yaw"/> (camera too) and allows movement again.</summary>
+    public void Respawn(Vector3 position, float yaw)
+    {
+        IsDead = false;
+        GlobalPosition = position;
+        Velocity = Vector3.Zero;
+        Rotation = new Vector3(0f, yaw, 0f);
+        _camera.SetYaw(yaw);
+    }
+
     /// <summary>Rushes towards the target until within <paramref name="stopDistance"/> meters.</summary>
     public void StartCharge(Node3D target, float speed, float stopDistance)
     {
@@ -88,7 +114,8 @@ public partial class PlayerController : CharacterBody3D
     {
         _chargeElapsed += dt;
         Node3D? target = _chargeTarget;
-        if (target == null || !IsInstanceValid(target) || !target.Visible || _chargeElapsed > MaxChargeSeconds)
+        if (target == null || !IsInstanceValid(target) || target is Enemies.Enemy { IsAlive: false }
+            || _chargeElapsed > MaxChargeSeconds)
         {
             StopCharge();
             return;

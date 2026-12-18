@@ -67,6 +67,14 @@ public partial class ThirdPersonCamera : Node3D
         }
     }
 
+    /// <summary>Turns the camera to a horizontal angle (used on respawn), keeping pitch and zoom.</summary>
+    public void SetYaw(float yaw)
+    {
+        Yaw = yaw;
+        Rotation = new Vector3(_pitch, Yaw, 0f);
+        FollowTarget();
+    }
+
     public override void _Notification(int what)
     {
         // Alt+Tab while rotating: give the cursor back.
