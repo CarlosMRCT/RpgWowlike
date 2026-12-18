@@ -4,6 +4,12 @@
 [ext_resource type="Script" path="res://scripts/Game/ThirdPersonCamera.cs" id="2_camera"]
 [ext_resource type="Script" path="res://scripts/Game/Targeting/PlayerTargeting.cs" id="3_targeting"]
 [ext_resource type="PackedScene" path="res://scenes/ui/TargetFrame.tscn" id="4_target_frame"]
+[ext_resource type="Script" path="res://scripts/Game/Combat/PlayerCombat.cs" id="5_combat"]
+[ext_resource type="Resource" path="res://resources/classes/Warrior.tres" id="6_warrior"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PlayerFrame.tscn" id="7_player_frame"]
+[ext_resource type="Script" path="res://scripts/Game/UI/ActionBar.cs" id="8_action_bar"]
+[ext_resource type="PackedScene" path="res://scenes/ui/AbilityButton.tscn" id="9_ability_button"]
+[ext_resource type="Script" path="res://scripts/Game/UI/ErrorMessage.cs" id="10_error_message"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -67,3 +73,48 @@ TargetFrame = NodePath("../HUD/TargetFrame")
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="TargetFrame" parent="HUD" instance=ExtResource("4_target_frame")]
+
+[node name="PlayerFrame" parent="HUD" instance=ExtResource("7_player_frame")]
+
+[node name="ActionBar" type="HBoxContainer" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -90.0
+offset_right = 110.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+script = ExtResource("8_action_bar")
+ButtonScene = ExtResource("9_ability_button")
+
+[node name="ErrorMessage" type="Label" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 120.0
+offset_right = 300.0
+offset_bottom = 150.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.15, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+script = ExtResource("10_error_message")
+
+[node name="Combat" type="Node" parent="." node_paths=PackedStringArray("Targeting", "PlayerFrame", "ActionBar", "ErrorMessage")]
+script = ExtResource("5_combat")
+Class = ExtResource("6_warrior")
+Targeting = NodePath("../Targeting")
+PlayerFrame = NodePath("../HUD/PlayerFrame")
+ActionBar = NodePath("../HUD/ActionBar")
+ErrorMessage = NodePath("../HUD/ErrorMessage")
