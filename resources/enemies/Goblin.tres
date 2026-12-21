@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/Game/Data/EnemyDefinition.cs" id="1_definition"]
+
+[resource]
+script = ExtResource("1_definition")
+DisplayName = "Goblin"
+MaxHealth = 60
+MoveSpeed = 1.5
+MinIdleSeconds = 2.0
+MaxIdleSeconds = 5.0
