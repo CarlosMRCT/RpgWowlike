@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/Game/Data/QuestDefinition.cs" id="1_definition"]
+[ext_resource type="Resource" path="res://resources/enemies/Skeleton.tres" id="2_skeleton"]
+
+[resource]
+script = ExtResource("1_definition")
+Id = "skeletons_in_village"
+Title = "Esqueletos na vila"
+TargetEnemy = ExtResource("2_skeleton")
+RequiredKills = 5
+ObjectiveText = "Elimine 5 inimigos perto das árvores."
+OfferText = "Viajante, que bom ver alguém com uma espada! Há criaturas rondando as árvores da vila e ninguém mais se atreve a sair de casa. Pode nos ajudar?"
+InProgressText = "Ainda há inimigos perto das árvores. Volte quando tiver terminado."
+ReadyText = "Já voltou? Os inimigos perto das árvores foram eliminados, então?"
+CompletionText = "Obrigado, viajante! A vila pode respirar em paz, pelo menos por enquanto."
+AfterCompletionText = "Obrigado mais uma vez pela ajuda com aquelas criaturas."

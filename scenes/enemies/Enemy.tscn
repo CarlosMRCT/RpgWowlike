@@ -1,26 +1,18 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/Game/Enemies/Enemy.cs" id="1_enemy"]
-[ext_resource type="Resource" path="res://resources/enemies/Goblin.tres" id="2_goblin"]
+[ext_resource type="Resource" path="res://resources/enemies/Skeleton.tres" id="2_skeleton"]
+[ext_resource type="PackedScene" path="res://assets/KayKit_Skeletons_1.1_FREE/KayKit_Skeletons_1.1_FREE/characters/gltf/Skeleton_Warrior.glb" id="3_model"]
+[ext_resource type="PackedScene" path="res://assets/KayKit_Skeletons_1.1_FREE/KayKit_Skeletons_1.1_FREE/assets/gltf/Skeleton_Blade.gltf" id="4_blade"]
+[ext_resource type="PackedScene" path="res://assets/KayKit_Skeletons_1.1_FREE/KayKit_Skeletons_1.1_FREE/assets/gltf/Skeleton_Shield_Small_A.gltf" id="5_shield"]
+[ext_resource type="AnimationLibrary" path="res://assets/KayKit_Adventurers_2.0_FREE/KayKit_Adventurers_2.0_FREE/Animations/gltf/Rig_Medium/Rig_Medium_General.glb" id="6_anim_general"]
+[ext_resource type="AnimationLibrary" path="res://assets/KayKit_Adventurers_2.0_FREE/KayKit_Adventurers_2.0_FREE/Animations/gltf/Rig_Medium/Rig_Medium_MovementBasic.glb" id="7_anim_movement"]
+[ext_resource type="AnimationNodeBlendTree" path="res://resources/animation/HumanoidAnimationTree.tres" id="8_anim_tree"]
+[ext_resource type="Script" path="res://scripts/Game/Animation/CharacterAnimator.cs" id="9_animator"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
-height = 1.6
-
-[sub_resource type="StandardMaterial3D" id="Material_body"]
-albedo_color = Color(0.75, 0.12, 0.1, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
-material = SubResource("Material_body")
-radius = 0.4
-height = 1.6
-
-[sub_resource type="StandardMaterial3D" id="Material_eyes"]
-albedo_color = Color(0.1, 0.1, 0.1, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_eyes"]
-material = SubResource("Material_eyes")
-size = Vector3(0.35, 0.1, 0.2)
+height = 1.7
 
 [sub_resource type="StandardMaterial3D" id="Material_ring"]
 shading_mode = 0
@@ -37,19 +29,39 @@ ring_segments = 8
 collision_layer = 8
 collision_mask = 5
 script = ExtResource("1_enemy")
-Definition = ExtResource("2_goblin")
+Definition = ExtResource("2_skeleton")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="Body" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-mesh = SubResource("CapsuleMesh_body")
+[node name="Model" parent="." instance=ExtResource("3_model")]
+transform = Transform3D(-0.8, 0, 0, 0, 0.8, 0, 0, 0, -0.8, 0, 0, 0)
 
-[node name="Eyes" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.35)
-mesh = SubResource("BoxMesh_eyes")
+[node name="RightHand" type="BoneAttachment3D" parent="Model/Rig_Medium/Skeleton3D"]
+bone_name = "handslot.r"
+bone_idx = 13
+
+[node name="Blade" parent="Model/Rig_Medium/Skeleton3D/RightHand" instance=ExtResource("4_blade")]
+
+[node name="LeftHand" type="BoneAttachment3D" parent="Model/Rig_Medium/Skeleton3D"]
+bone_name = "handslot.l"
+bone_idx = 8
+
+[node name="Shield" parent="Model/Rig_Medium/Skeleton3D/LeftHand" instance=ExtResource("5_shield")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Model")
+libraries = {
+&"General": ExtResource("6_anim_general"),
+&"Movement": ExtResource("7_anim_movement")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="." node_paths=PackedStringArray("Body")]
+tree_root = ExtResource("8_anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+script = ExtResource("9_animator")
+Body = NodePath("..")
 
 [node name="SelectionRing" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)

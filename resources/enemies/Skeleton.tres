@@ -4,8 +4,18 @@
 
 [resource]
 script = ExtResource("1_definition")
-DisplayName = "Goblin"
+TypeId = "skeleton"
+DisplayName = "Esqueleto"
 MaxHealth = 60
 MoveSpeed = 1.5
 MinIdleSeconds = 2.0
 MaxIdleSeconds = 5.0
+AggroRadius = 6.0
+LeashRadius = 25.0
+ChaseSpeed = 4.5
+AttackRange = 2.0
+MinDamage = 6
+MaxDamage = 10
+SwingSeconds = 2.0
+CorpseSeconds = 2.0
+RespawnSeconds = 20.0
