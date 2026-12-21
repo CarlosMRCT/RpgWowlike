@@ -4,6 +4,7 @@ using Godot;
 using RpgWowlike.Core.Abilities;
 using RpgWowlike.Core.Combat;
 using RpgWowlike.Core.Life;
+using RpgWowlike.Game.Animation;
 using RpgWowlike.Game.Data;
 using RpgWowlike.Game.Enemies;
 using RpgWowlike.Game.Targeting;
@@ -39,6 +40,9 @@ public partial class PlayerCombat : Node
     [Export] public Node3D? RespawnPoint { get; set; }
 
     [Export(PropertyHint.Range, "0,30,0.1")] public float DeathScreenSeconds { get; set; } = 3f;
+
+    /// <summary>Plays the swing and death animations of the player's model.</summary>
+    [Export] public CharacterAnimator? Animator { get; set; }
 
     public Health Health { get; private set; } = null!;
 
@@ -121,6 +125,7 @@ public partial class PlayerCombat : Node
 
         if (AutoAttack.Tick(dt, inMeleeRange) is { } swing && target != null)
         {
+            Animator?.PlayAttack();
             DealDamage(target, swing);
         }
     }
@@ -232,6 +237,7 @@ public partial class PlayerCombat : Node
     {
         _death.Die();
         _controller.Die();
+        Animator?.PlayDeath();
         Targeting.SetTarget(null);
         AutoAttack.QueueBonus(0);
         DeathScreen?.ShowDeath();
@@ -247,6 +253,7 @@ public partial class PlayerCombat : Node
         Resource.Reset();
         CombatState.Reset();
         _controller.Respawn(position, yaw);
+        Animator?.Revive();
         DeathScreen?.HideDeath();
     }
 
