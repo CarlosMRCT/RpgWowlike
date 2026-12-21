@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_definition")
-TypeId = "goblin"
-DisplayName = "Goblin"
+TypeId = "skeleton"
+DisplayName = "Esqueleto"
 MaxHealth = 60
 MoveSpeed = 1.5
 MinIdleSeconds = 2.0

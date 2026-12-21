@@ -26,7 +26,7 @@ public sealed class Quest
     /// <summary>Stable id, for saving.</summary>
     public string Id { get; }
 
-    /// <summary>Name shown in the tracker and the dialog, e.g. "Lobos na vila".</summary>
+    /// <summary>Name shown in the tracker and the dialog, e.g. "Esqueletos na vila".</summary>
     public string Title { get; }
 
     public KillObjective Objective { get; }

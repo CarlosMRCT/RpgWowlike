@@ -4,7 +4,7 @@ using RpgWowlike.Game.Quests;
 
 namespace RpgWowlike.Game.UI;
 
-/// <summary>List of active quests in the corner of the screen ("Lobos na vila: 3/5"). Hidden when there is none.</summary>
+/// <summary>List of active quests in the corner of the screen ("Esqueletos na vila: 3/5"). Hidden when there is none.</summary>
 public partial class QuestTracker : VBoxContainer
 {
     [Export] public QuestLog QuestLog { get; set; } = null!;

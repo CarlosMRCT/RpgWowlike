@@ -3,6 +3,7 @@ using Godot;
 using RpgWowlike.Core.AI;
 using RpgWowlike.Core.Combat;
 using RpgWowlike.Core.Life;
+using RpgWowlike.Game.Animation;
 using RpgWowlike.Game.Combat;
 using RpgWowlike.Game.Data;
 using RpgWowlike.Game.UI;
@@ -14,7 +15,7 @@ namespace RpgWowlike.Game.Enemies;
 /// <see cref="WanderBrain"/> for idling/wandering around its tree, <see cref="AggroBrain"/>
 /// for chasing the player and going home, <see cref="AutoAttack"/> for its hits and
 /// <see cref="DeathCycle"/> for falling, disappearing and coming back. This node moves the
-/// body, plays the death animation and shows the name plate and the selection ring.
+/// body, drives its <see cref="CharacterAnimator"/> (walk, run, swing, death) and shows the name plate and the selection ring.
 /// </summary>
 public partial class Enemy : CharacterBody3D
 {
@@ -48,7 +49,7 @@ public partial class Enemy : CharacterBody3D
     private CollisionShape3D _collisionShape = null!;
     private Node3D _selectionRing = null!;
     private Node3D _nameplate = null!;
-    private Tween? _deathTween;
+    private CharacterAnimator _animator = null!;
     private float _gravity;
 
     /// <summary>Where it appeared, the point it returns to after a chase and respawns at.</summary>
@@ -61,6 +62,7 @@ public partial class Enemy : CharacterBody3D
 
         _collisionShape = GetNode<CollisionShape3D>("CollisionShape3D");
         _selectionRing = GetNode<Node3D>("SelectionRing");
+        _animator = GetNode<CharacterAnimator>("AnimationTree");
         var nameplate = GetNode<Label3D>("Nameplate");
         nameplate.Text = Definition.DisplayName;
         _nameplate = nameplate;
@@ -130,6 +132,7 @@ public partial class Enemy : CharacterBody3D
         bool inRange = decision.Action == AggroAction.Attack;
         if (_aggro.State == AggroState.Chasing && _attack.Tick(dt, inRange) is { } swing && player != null)
         {
+            _animator.PlayAttack();
             player.TakeDamage(swing.Damage);
         }
 
@@ -205,11 +208,7 @@ public partial class Enemy : CharacterBody3D
         // Changing physics state from inside a physics callback must be deferred.
         _collisionShape.SetDeferred(CollisionShape3D.PropertyName.Disabled, true);
 
-        // Fall over backwards: a Tween animates a property over time without writing per-frame code.
-        _deathTween?.Kill();
-        _deathTween = CreateTween();
-        _deathTween.TweenProperty(this, "rotation:x", Mathf.DegToRad(80f), 0.4)
-            .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+        _animator.PlayDeath();
 
         Died?.Invoke(this);
     }
@@ -221,7 +220,6 @@ public partial class Enemy : CharacterBody3D
 
     private void OnRespawned()
     {
-        _deathTween?.Kill();
         GlobalPosition = _spawnPosition;
         Rotation = _spawnRotation;
         Velocity = Vector3.Zero;
@@ -229,6 +227,7 @@ public partial class Enemy : CharacterBody3D
         _aggro.Reset();
         _wander = NewWanderBrain();
         _nameplate.Visible = true;
+        _animator.Revive();
         _collisionShape.SetDeferred(CollisionShape3D.PropertyName.Disabled, false);
         Visible = true;
     }

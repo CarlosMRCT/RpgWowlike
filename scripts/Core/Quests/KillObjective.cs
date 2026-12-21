@@ -21,7 +21,7 @@ public sealed class KillObjective
         Required = required;
     }
 
-    /// <summary>Id of the enemy kind that counts (for example "goblin").</summary>
+    /// <summary>Id of the enemy kind that counts (for example "skeleton").</summary>
     public string EnemyType { get; }
 
     public int Required { get; }

@@ -13,7 +13,7 @@ public partial class QuestDefinition : Resource
     /// <summary>Stable id, used when saving.</summary>
     [Export] public string Id { get; set; } = "quest";
 
-    /// <summary>Name shown in the dialog and the tracker, e.g. "Lobos na vila".</summary>
+    /// <summary>Name shown in the dialog and the tracker, e.g. "Esqueletos na vila".</summary>
     [Export] public string Title { get; set; } = "Missão";
 
     /// <summary>Which enemy kind counts.</summary>

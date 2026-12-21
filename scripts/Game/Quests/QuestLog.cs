@@ -11,7 +11,7 @@ namespace RpgWowlike.Game.Quests;
 /// <summary>
 /// The player's accepted quests. Every enemy the player kills is reported to them (the
 /// <see cref="Quest"/> rules decide if it counts) and progress is announced in the middle
-/// of the screen, like WoW's yellow "Lobos na vila: 3/5".
+/// of the screen, like WoW's yellow "Esqueletos na vila: 3/5".
 /// </summary>
 public partial class QuestLog : Node
 {
