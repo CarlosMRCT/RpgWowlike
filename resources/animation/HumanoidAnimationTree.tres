@@ -1,0 +1,116 @@
+[gd_resource type="AnimationNodeBlendTree" format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_idle"]
+animation = &"General/Idle_A"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_walk"]
+animation = &"Movement/Walking_A"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_run"]
+animation = &"Movement/Running_A"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="BlendSpace_move"]
+blend_point_0/node = SubResource("Anim_idle")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("Anim_walk")
+blend_point_1/pos = 1.5
+blend_point_2/node = SubResource("Anim_run")
+blend_point_2/pos = 5.0
+max_space = 8.0
+snap = 0.1
+value_label = "speed (m/s)"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_jump_start"]
+animation = &"Movement/Jump_Start"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_fall"]
+animation = &"Movement/Jump_Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_land"]
+animation = &"Movement/Jump_Land"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_death"]
+animation = &"General/Death_A"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_start_move"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_move_jump"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_move_fall"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_jump_fall"]
+xfade_time = 0.15
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_jump_move"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_jump_land"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_fall_move"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_fall_land"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_land_move"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_land_jump"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_land_fall"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_move_death"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_jump_death"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_fall_death"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_land_death"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachine" id="StateMachine_locomotion"]
+states/Start/position = Vector2(100, 200)
+states/Move/node = SubResource("BlendSpace_move")
+states/Move/position = Vector2(300, 200)
+states/JumpStart/node = SubResource("Anim_jump_start")
+states/JumpStart/position = Vector2(500, 60)
+states/Fall/node = SubResource("Anim_fall")
+states/Fall/position = Vector2(700, 200)
+states/Land/node = SubResource("Anim_land")
+states/Land/position = Vector2(500, 340)
+states/Death/node = SubResource("Anim_death")
+states/Death/position = Vector2(300, 420)
+states/End/position = Vector2(900, 420)
+transitions = ["Start", "Move", SubResource("T_start_move"), "Move", "JumpStart", SubResource("T_move_jump"), "Move", "Fall", SubResource("T_move_fall"), "JumpStart", "Fall", SubResource("T_jump_fall"), "JumpStart", "Move", SubResource("T_jump_move"), "JumpStart", "Land", SubResource("T_jump_land"), "Fall", "Move", SubResource("T_fall_move"), "Fall", "Land", SubResource("T_fall_land"), "Land", "Move", SubResource("T_land_move"), "Land", "JumpStart", SubResource("T_land_jump"), "Land", "Fall", SubResource("T_land_fall"), "Move", "Death", SubResource("T_move_death"), "JumpStart", "Death", SubResource("T_jump_death"), "Fall", "Death", SubResource("T_fall_death"), "Land", "Death", SubResource("T_land_death")]
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_attack"]
+
+[sub_resource type="AnimationNodeOneShot" id="OneShot_attack"]
+filter_enabled = true
+filters = ["Rig_Medium/Skeleton3D:chest", "Rig_Medium/Skeleton3D:hand.l", "Rig_Medium/Skeleton3D:hand.r", "Rig_Medium/Skeleton3D:handslot.l", "Rig_Medium/Skeleton3D:handslot.r", "Rig_Medium/Skeleton3D:head", "Rig_Medium/Skeleton3D:lowerarm.l", "Rig_Medium/Skeleton3D:lowerarm.r", "Rig_Medium/Skeleton3D:spine", "Rig_Medium/Skeleton3D:upperarm.l", "Rig_Medium/Skeleton3D:upperarm.r", "Rig_Medium/Skeleton3D:wrist.l", "Rig_Medium/Skeleton3D:wrist.r"]
+fadein_time = 0.1
+fadeout_time = 0.2
+
+[resource]
+graph_offset = Vector2(-200, 0)
+nodes/Locomotion/node = SubResource("StateMachine_locomotion")
+nodes/Locomotion/position = Vector2(0, 100)
+nodes/AttackAnimation/node = SubResource("Anim_attack")
+nodes/AttackAnimation/position = Vector2(0, 300)
+nodes/Attack/node = SubResource("OneShot_attack")
+nodes/Attack/position = Vector2(250, 120)
+nodes/output/position = Vector2(500, 120)
+node_connections = [&"Attack", 0, &"Locomotion", &"Attack", 1, &"AttackAnimation", &"output", 0, &"Attack"]

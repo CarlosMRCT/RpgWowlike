@@ -4,25 +4,28 @@
 [ext_resource type="Script" path="res://scripts/Game/ThirdPersonCamera.cs" id="2_camera"]
 [ext_resource type="Script" path="res://scripts/Game/Targeting/PlayerTargeting.cs" id="3_targeting"]
 [ext_resource type="PackedScene" path="res://scenes/ui/TargetFrame.tscn" id="4_target_frame"]
+[ext_resource type="Script" path="res://scripts/Game/Combat/PlayerCombat.cs" id="5_combat"]
+[ext_resource type="Resource" path="res://resources/classes/Warrior.tres" id="6_warrior"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PlayerFrame.tscn" id="7_player_frame"]
+[ext_resource type="Script" path="res://scripts/Game/UI/ActionBar.cs" id="8_action_bar"]
+[ext_resource type="PackedScene" path="res://scenes/ui/AbilityButton.tscn" id="9_ability_button"]
+[ext_resource type="Script" path="res://scripts/Game/UI/ErrorMessage.cs" id="10_error_message"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DeathScreen.tscn" id="11_death_screen"]
+[ext_resource type="Script" path="res://scripts/Game/Quests/QuestLog.cs" id="12_quest_log"]
+[ext_resource type="Script" path="res://scripts/Game/Interaction/PlayerInteraction.cs" id="13_interaction"]
+[ext_resource type="PackedScene" path="res://scenes/ui/QuestDialog.tscn" id="14_quest_dialog"]
+[ext_resource type="PackedScene" path="res://scenes/ui/QuestTracker.tscn" id="15_quest_tracker"]
+[ext_resource type="PackedScene" path="res://assets/KayKit_Adventurers_2.0_FREE/KayKit_Adventurers_2.0_FREE/Characters/gltf/Knight.glb" id="16_knight"]
+[ext_resource type="PackedScene" path="res://assets/KayKit_Adventurers_2.0_FREE/KayKit_Adventurers_2.0_FREE/Assets/gltf/sword_1handed.gltf" id="17_sword"]
+[ext_resource type="PackedScene" path="res://assets/KayKit_Adventurers_2.0_FREE/KayKit_Adventurers_2.0_FREE/Assets/gltf/shield_badge_color.gltf" id="18_shield"]
+[ext_resource type="AnimationLibrary" path="res://assets/KayKit_Adventurers_2.0_FREE/KayKit_Adventurers_2.0_FREE/Animations/gltf/Rig_Medium/Rig_Medium_General.glb" id="19_anim_general"]
+[ext_resource type="AnimationLibrary" path="res://assets/KayKit_Adventurers_2.0_FREE/KayKit_Adventurers_2.0_FREE/Animations/gltf/Rig_Medium/Rig_Medium_MovementBasic.glb" id="20_anim_movement"]
+[ext_resource type="AnimationNodeBlendTree" path="res://resources/animation/HumanoidAnimationTree.tres" id="21_anim_tree"]
+[ext_resource type="Script" path="res://scripts/Game/Animation/CharacterAnimator.cs" id="22_animator"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
-height = 1.8
-
-[sub_resource type="StandardMaterial3D" id="Material_body"]
-albedo_color = Color(0.25, 0.4, 0.75, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
-material = SubResource("Material_body")
-radius = 0.4
-height = 1.8
-
-[sub_resource type="StandardMaterial3D" id="Material_nose"]
-albedo_color = Color(0.9, 0.75, 0.2, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_nose"]
-material = SubResource("Material_nose")
-size = Vector3(0.2, 0.15, 0.3)
+height = 1.9
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_arm"]
 radius = 0.25
@@ -33,16 +36,38 @@ collision_mask = 5
 script = ExtResource("1_player")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="Body" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-mesh = SubResource("CapsuleMesh_body")
+[node name="Model" parent="." instance=ExtResource("16_knight")]
+transform = Transform3D(-0.8, 0, 0, 0, 0.8, 0, 0, 0, -0.8, 0, 0, 0)
 
-[node name="FacingMarker" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.4)
-mesh = SubResource("BoxMesh_nose")
+[node name="RightHand" type="BoneAttachment3D" parent="Model/Rig_Medium/Skeleton3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bone_name = "handslot.r"
+bone_idx = 13
+
+[node name="Sword" parent="Model/Rig_Medium/Skeleton3D/RightHand" instance=ExtResource("17_sword")]
+
+[node name="LeftHand" type="BoneAttachment3D" parent="Model/Rig_Medium/Skeleton3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bone_name = "handslot.l"
+bone_idx = 8
+
+[node name="Shield" parent="Model/Rig_Medium/Skeleton3D/LeftHand" instance=ExtResource("18_shield")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Model")
+libraries = {
+&"General": ExtResource("19_anim_general"),
+&"Movement": ExtResource("20_anim_movement")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="." node_paths=PackedStringArray("Body")]
+tree_root = ExtResource("21_anim_tree")
+anim_player = NodePath("../AnimationPlayer")
+script = ExtResource("22_animator")
+Body = NodePath("..")
 
 [node name="CameraPivot" type="Node3D" parent="." node_paths=PackedStringArray("Target")]
 top_level = true
@@ -67,3 +92,106 @@ TargetFrame = NodePath("../HUD/TargetFrame")
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="TargetFrame" parent="HUD" instance=ExtResource("4_target_frame")]
+
+[node name="PlayerFrame" parent="HUD" instance=ExtResource("7_player_frame")]
+
+[node name="ActionBar" type="HBoxContainer" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -90.0
+offset_right = 110.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+script = ExtResource("8_action_bar")
+ButtonScene = ExtResource("9_ability_button")
+
+[node name="ErrorMessage" type="Label" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 120.0
+offset_right = 300.0
+offset_bottom = 150.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.15, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+script = ExtResource("10_error_message")
+
+[node name="QuestMessage" type="Label" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 160.0
+offset_right = 300.0
+offset_bottom = 190.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+script = ExtResource("10_error_message")
+VisibleSeconds = 2.5
+
+[node name="InteractPrompt" type="Label" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -130.0
+offset_right = 200.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="QuestTracker" parent="HUD" node_paths=PackedStringArray("QuestLog") instance=ExtResource("15_quest_tracker")]
+QuestLog = NodePath("../../QuestLog")
+
+[node name="QuestDialog" parent="HUD" instance=ExtResource("14_quest_dialog")]
+
+[node name="DeathScreen" parent="HUD" instance=ExtResource("11_death_screen")]
+
+[node name="Combat" type="Node" parent="." node_paths=PackedStringArray("Targeting", "PlayerFrame", "ActionBar", "ErrorMessage", "DeathScreen", "Animator")]
+script = ExtResource("5_combat")
+Class = ExtResource("6_warrior")
+Targeting = NodePath("../Targeting")
+PlayerFrame = NodePath("../HUD/PlayerFrame")
+ActionBar = NodePath("../HUD/ActionBar")
+ErrorMessage = NodePath("../HUD/ErrorMessage")
+DeathScreen = NodePath("../HUD/DeathScreen")
+Animator = NodePath("../AnimationTree")
+
+[node name="QuestLog" type="Node" parent="." node_paths=PackedStringArray("Combat", "Announcer")]
+script = ExtResource("12_quest_log")
+Combat = NodePath("../Combat")
+Announcer = NodePath("../HUD/QuestMessage")
+
+[node name="Interaction" type="Node" parent="." node_paths=PackedStringArray("Combat", "QuestLog", "Dialog", "Prompt")]
+script = ExtResource("13_interaction")
+Combat = NodePath("../Combat")
+QuestLog = NodePath("../QuestLog")
+Dialog = NodePath("../HUD/QuestDialog")
+Prompt = NodePath("../HUD/InteractPrompt")

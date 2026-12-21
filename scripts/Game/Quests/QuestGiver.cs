@@ -1,0 +1,132 @@
+using Godot;
+using RpgWowlike.Core.Quests;
+using RpgWowlike.Game.Data;
+using RpgWowlike.Game.Interaction;
+using RpgWowlike.Game.UI;
+
+namespace RpgWowlike.Game.Quests;
+
+/// <summary>
+/// An NPC that offers one quest. Shows a floating "!" while the quest is available and a "?"
+/// when it is ready to turn in. Pressing E nearby opens a dialog whose text and buttons
+/// depend on the quest state (the state rules are in the Core <see cref="Quest"/>).
+/// </summary>
+public partial class QuestGiver : StaticBody3D, IInteractable
+{
+    [Export] public string DisplayName { get; set; } = "Aldeão";
+
+    [Export] public QuestDefinition QuestDefinition { get; set; } = null!;
+
+    /// <summary>How high the "!"/"?" bobs up and down, in meters.</summary>
+    [Export] public float MarkerBobHeight { get; set; } = 0.12f;
+
+    public Quest Quest { get; private set; } = null!;
+
+    public Vector3 InteractPosition => GlobalPosition;
+
+    public string InteractPrompt => $"Falar com {DisplayName}";
+
+    private Label3D _marker = null!;
+    private float _markerBaseY;
+    private float _time;
+
+    public override void _Ready()
+    {
+        AddToGroup(IInteractable.Group);
+        GetNode<Label3D>("Nameplate").Text = DisplayName;
+        _marker = GetNode<Label3D>("QuestMarker");
+        _markerBaseY = _marker.Position.Y;
+
+        Quest = QuestDefinition.ToQuest();
+        Quest.StateChanged += _ => UpdateMarker();
+        UpdateMarker();
+    }
+
+    public override void _Process(double delta)
+    {
+        if (!_marker.Visible)
+        {
+            return;
+        }
+
+        _time += (float)delta;
+        Vector3 position = _marker.Position;
+        position.Y = _markerBaseY + Mathf.Sin(_time * 3f) * MarkerBobHeight;
+        _marker.Position = position;
+    }
+
+    public void Interact(PlayerInteraction player)
+    {
+        QuestDefinition data = QuestDefinition;
+        QuestDialog dialog = player.Dialog;
+        string title = $"{DisplayName}: {Quest.Title}";
+
+        switch (Quest.State)
+        {
+            case QuestState.Available:
+                dialog.Open(
+                    title,
+                    $"{data.OfferText}\n\nObjetivo: {data.ObjectiveText}",
+                    new DialogOption("Aceitar", () =>
+                    {
+                        player.QuestLog.Add(Quest);
+                        Quest.Accept();
+                    }),
+                    new DialogOption("Recusar"));
+                break;
+
+            case QuestState.InProgress:
+                dialog.Open(
+                    title,
+                    $"{data.InProgressText}\n\nProgresso: {Quest.Objective.Count}/{Quest.Objective.Required}",
+                    new DialogOption("Fechar"));
+                break;
+
+            case QuestState.ReadyToTurnIn:
+                dialog.Open(
+                    title,
+                    data.ReadyText,
+                    new DialogOption("Entregar", () => TurnIn(player)),
+                    new DialogOption("Fechar"));
+                break;
+
+            case QuestState.Completed:
+                dialog.Open(DisplayName, data.AfterCompletionText, new DialogOption("Fechar"));
+                break;
+        }
+    }
+
+    private void TurnIn(PlayerInteraction player)
+    {
+        if (!Quest.TurnIn())
+        {
+            return;
+        }
+
+        // No reward yet: just the NPC's thanks.
+        player.Dialog.Open(
+            $"{DisplayName}: {Quest.Title} (concluída)",
+            QuestDefinition.CompletionText,
+            new DialogOption("Fechar"));
+    }
+
+    private void UpdateMarker()
+    {
+        switch (Quest.State)
+        {
+            case QuestState.Available:
+                _marker.Text = "!";
+                _marker.Visible = true;
+                break;
+
+            case QuestState.ReadyToTurnIn:
+                _marker.Text = "?";
+                _marker.Visible = true;
+                break;
+
+            default:
+                _marker.Visible = false;
+                break;
+        }
+    }
+}
