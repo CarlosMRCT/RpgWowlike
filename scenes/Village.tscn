@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/props/House.tscn" id="2_house"]
 [ext_resource type="PackedScene" path="res://scenes/props/Tree.tscn" id="3_tree"]
+[ext_resource type="Script" path="res://scripts/Game/Enemies/EnemySpawner.cs" id="4_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Enemy.tscn" id="5_enemy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_day"]
 sky_top_color = Color(0.32, 0.52, 0.85, 1)
@@ -91,6 +93,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -14)
 
 [node name="Tree4" parent="Trees" instance=ExtResource("3_tree")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -12)
+
+[node name="EnemySpawns" type="Node3D" parent="."]
+
+[node name="SpawnerTree1" type="Node3D" parent="EnemySpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 10)
+script = ExtResource("4_spawner")
+EnemyScene = ExtResource("5_enemy")
+Count = 3
+
+[node name="SpawnerTree2" type="Node3D" parent="EnemySpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 8)
+script = ExtResource("4_spawner")
+EnemyScene = ExtResource("5_enemy")
+Count = 2
+
+[node name="SpawnerTree3" type="Node3D" parent="EnemySpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -14)
+script = ExtResource("4_spawner")
+EnemyScene = ExtResource("5_enemy")
+Count = 3
+
+[node name="SpawnerTree4" type="Node3D" parent="EnemySpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -12)
+script = ExtResource("4_spawner")
+EnemyScene = ExtResource("5_enemy")
+Count = 2
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -4)
