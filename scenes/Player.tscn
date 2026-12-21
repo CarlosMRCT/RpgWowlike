@@ -22,6 +22,7 @@
 [ext_resource type="AnimationLibrary" path="res://assets/KayKit_Adventurers_2.0_FREE/KayKit_Adventurers_2.0_FREE/Animations/gltf/Rig_Medium/Rig_Medium_MovementBasic.glb" id="20_anim_movement"]
 [ext_resource type="AnimationNodeBlendTree" path="res://resources/animation/HumanoidAnimationTree.tres" id="21_anim_tree"]
 [ext_resource type="Script" path="res://scripts/Game/Animation/CharacterAnimator.cs" id="22_animator"]
+[ext_resource type="AnimationLibrary" path="res://assets/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_CombatMelee.glb" id="23_anim_melee"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -60,7 +61,8 @@ bone_idx = 8
 root_node = NodePath("../Model")
 libraries = {
 &"General": ExtResource("19_anim_general"),
-&"Movement": ExtResource("20_anim_movement")
+&"Movement": ExtResource("20_anim_movement"),
+&"CombatMelee": ExtResource("23_anim_melee")
 }
 
 [node name="AnimationTree" type="AnimationTree" parent="." node_paths=PackedStringArray("Body")]
@@ -68,6 +70,7 @@ tree_root = ExtResource("21_anim_tree")
 anim_player = NodePath("../AnimationPlayer")
 script = ExtResource("22_animator")
 Body = NodePath("..")
+AttackAnimation = "CombatMelee/Melee_1H_Attack_Chop"
 
 [node name="CameraPivot" type="Node3D" parent="." node_paths=PackedStringArray("Target")]
 top_level = true
