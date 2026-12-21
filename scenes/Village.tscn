@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://scenes/props/Tree.tscn" id="3_tree"]
 [ext_resource type="Script" path="res://scripts/Game/Enemies/EnemySpawner.cs" id="4_spawner"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/Enemy.tscn" id="5_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/QuestGiver.tscn" id="6_quest_giver"]
+[ext_resource type="Resource" path="res://resources/quests/WolvesInVillage.tres" id="7_quest_wolves"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_day"]
 sky_top_color = Color(0.32, 0.52, 0.85, 1)
@@ -122,6 +124,11 @@ Count = 2
 
 [node name="PlayerRespawnPoint" type="Marker3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.1, -8)
+
+[node name="QuestGiver" parent="." instance=ExtResource("6_quest_giver")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -8.8)
+DisplayName = "Anselmo"
+QuestDefinition = ExtResource("7_quest_wolves")
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -4)
