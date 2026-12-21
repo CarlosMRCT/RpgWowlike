@@ -6,7 +6,8 @@
 [ext_resource type="Script" path="res://scripts/Game/Enemies/EnemySpawner.cs" id="4_spawner"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/Enemy.tscn" id="5_enemy"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/QuestGiver.tscn" id="6_quest_giver"]
-[ext_resource type="Resource" path="res://resources/quests/WolvesInVillage.tres" id="7_quest_wolves"]
+[ext_resource type="Resource" path="res://resources/quests/SkeletonsInVillage.tres" id="7_quest_skeletons"]
+[ext_resource type="PackedScene" path="res://scenes/props/TreeRound.tscn" id="8_tree_round"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_day"]
 sky_top_color = Color(0.32, 0.52, 0.85, 1)
@@ -87,14 +88,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
 [node name="Tree1" parent="Trees" instance=ExtResource("3_tree")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 10)
 
-[node name="Tree2" parent="Trees" instance=ExtResource("3_tree")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 8)
+[node name="Tree2" parent="Trees" instance=ExtResource("8_tree_round")]
+transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, -13, 0, 8)
 
 [node name="Tree3" parent="Trees" instance=ExtResource("3_tree")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -14)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -16, 0, -14)
 
-[node name="Tree4" parent="Trees" instance=ExtResource("3_tree")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -12)
+[node name="Tree4" parent="Trees" instance=ExtResource("8_tree_round")]
+transform = Transform3D(-0.766, 0, 0.643, 0, 1, 0, -0.643, 0, -0.766, 17, 0, -12)
 
 [node name="EnemySpawns" type="Node3D" parent="."]
 
@@ -126,9 +127,9 @@ Count = 2
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.1, -8)
 
 [node name="QuestGiver" parent="." instance=ExtResource("6_quest_giver")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -8.8)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, -8.8)
 DisplayName = "Anselmo"
-QuestDefinition = ExtResource("7_quest_wolves")
+QuestDefinition = ExtResource("7_quest_skeletons")
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -4)

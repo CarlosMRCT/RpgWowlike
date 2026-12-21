@@ -1,58 +1,79 @@
 [gd_scene format=3]
 
-[sub_resource type="StandardMaterial3D" id="Material_walls"]
-albedo_color = Color(0.85, 0.78, 0.62, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_walls"]
-material = SubResource("Material_walls")
-size = Vector3(6, 3.5, 5)
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/chimney.glb" id="1_chimney"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/roof.glb" id="2_roof"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/roof-left.glb" id="3_roof_left"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/roof-right.glb" id="4_roof_right"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/wall-wood.glb" id="5_wall_wood"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/wall-wood-door.glb" id="6_wall_wood_door"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/wall-wood-window-shutters.glb" id="7_wall_wood_window_shutters"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_walls"]
-size = Vector3(6, 3.5, 5)
+size = Vector3(7.5, 2.5, 5)
 
-[sub_resource type="StandardMaterial3D" id="Material_roof"]
-albedo_color = Color(0.55, 0.22, 0.15, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_roof_low"]
-material = SubResource("Material_roof")
-size = Vector3(7, 0.6, 6)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_roof_low"]
-size = Vector3(7, 0.6, 6)
-
-[sub_resource type="BoxMesh" id="BoxMesh_roof_high"]
-material = SubResource("Material_roof")
-size = Vector3(5, 0.6, 4)
-
-[sub_resource type="StandardMaterial3D" id="Material_door"]
-albedo_color = Color(0.35, 0.22, 0.12, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_door"]
-material = SubResource("Material_door")
-size = Vector3(1.2, 2.2, 0.1)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexShape_roof"]
+points = PackedVector3Array(-3.9, 0, -2.85, 3.9, 0, -2.85, -3.9, 0, 2.85, 3.9, 0, 2.85, -3.9, 1.6, 0, 3.9, 1.6, 0)
 
 [node name="House" type="StaticBody3D"]
 
-[node name="Walls" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
-mesh = SubResource("BoxMesh_walls")
-
 [node name="WallsShape" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 shape = SubResource("BoxShape3D_walls")
 
-[node name="RoofLow" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
-mesh = SubResource("BoxMesh_roof_low")
+[node name="RoofShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("ConvexShape_roof")
 
-[node name="RoofLowShape" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
-shape = SubResource("BoxShape3D_roof_low")
+[node name="Model" type="Node3D" parent="."]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
 
-[node name="RoofHigh" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
-mesh = SubResource("BoxMesh_roof_high")
+[node name="WallFront1" parent="Model" instance=ExtResource("7_wall_wood_window_shutters")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1, 0, 0.5)
 
-[node name="Door" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 2.55)
-mesh = SubResource("BoxMesh_door")
+[node name="WallBack1" parent="Model" instance=ExtResource("5_wall_wood")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1, 0, -0.5)
+
+[node name="WallFront2" parent="Model" instance=ExtResource("6_wall_wood_door")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0.5)
+
+[node name="WallBack2" parent="Model" instance=ExtResource("7_wall_wood_window_shutters")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, -0.5)
+
+[node name="WallFront3" parent="Model" instance=ExtResource("7_wall_wood_window_shutters")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1, 0, 0.5)
+
+[node name="WallBack3" parent="Model" instance=ExtResource("5_wall_wood")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1, 0, -0.5)
+
+[node name="WallRight1" parent="Model" instance=ExtResource("5_wall_wood")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -0.5)
+
+[node name="WallLeft1" parent="Model" instance=ExtResource("7_wall_wood_window_shutters")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1, 0, -0.5)
+
+[node name="WallRight2" parent="Model" instance=ExtResource("7_wall_wood_window_shutters")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.5)
+
+[node name="WallLeft2" parent="Model" instance=ExtResource("5_wall_wood")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1, 0, 0.5)
+
+[node name="RoofFront1" parent="Model" instance=ExtResource("3_roof_left")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1, 1, 0.5)
+
+[node name="RoofBack1" parent="Model" instance=ExtResource("4_roof_right")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1, 1, -0.5)
+
+[node name="RoofFront2" parent="Model" instance=ExtResource("2_roof")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1, 0.5)
+
+[node name="RoofBack2" parent="Model" instance=ExtResource("2_roof")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 1, -0.5)
+
+[node name="RoofFront3" parent="Model" instance=ExtResource("4_roof_right")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1, 1, 0.5)
+
+[node name="RoofBack3" parent="Model" instance=ExtResource("3_roof_left")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1, 1, -0.5)
+
+[node name="Chimney" parent="Model" instance=ExtResource("1_chimney")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.2, -0.5)

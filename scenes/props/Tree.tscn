@@ -1,43 +1,16 @@
 [gd_scene format=3]
 
-[sub_resource type="StandardMaterial3D" id="Material_trunk"]
-albedo_color = Color(0.4, 0.26, 0.13, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_trunk"]
-material = SubResource("Material_trunk")
-top_radius = 0.3
-bottom_radius = 0.35
-height = 3.0
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/tree.glb" id="1_model"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_trunk"]
-radius = 0.35
+radius = 0.42
 height = 3.0
-
-[sub_resource type="StandardMaterial3D" id="Material_crown"]
-albedo_color = Color(0.2, 0.5, 0.18, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_crown"]
-material = SubResource("Material_crown")
-radius = 1.6
-height = 3.2
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_crown"]
-radius = 1.6
 
 [node name="Tree" type="StaticBody3D"]
 
-[node name="Trunk" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-mesh = SubResource("CylinderMesh_trunk")
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
 
 [node name="TrunkShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CylinderShape3D_trunk")
-
-[node name="Crown" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
-mesh = SubResource("SphereMesh_crown")
-
-[node name="CrownShape" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
-shape = SubResource("SphereShape3D_crown")
