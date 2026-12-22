@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 
 namespace RpgWowlike.Core.Save;
@@ -39,7 +40,7 @@ public sealed class SaveFile
         {
             return Exists ? SaveSerializer.FromJson(File.ReadAllText(Path)) : null;
         }
-        catch (IOException)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
             return null;
         }
