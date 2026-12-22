@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" path="res://scenes/props/TreeRound.tscn" id="8_tree_round"]
 [ext_resource type="PackedScene" path="res://scenes/props/VillageDecor.tscn" id="9_decor"]
 [ext_resource type="PackedScene" path="res://scenes/props/Woods.tscn" id="10_woods"]
+[ext_resource type="Script" path="res://scripts/Game/Save/SaveSystem.cs" id="11_save_system"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="12_pause_menu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_day"]
 sky_top_color = Color(0.29, 0.5, 0.86, 1)
@@ -171,8 +173,17 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, -8.8)
 DisplayName = "Anselmo"
 QuestDefinition = ExtResource("7_quest_skeletons")
 
+[node name="SaveSystem" type="Node" parent="." node_paths=PackedStringArray("Player", "QuestLog")]
+script = ExtResource("11_save_system")
+Player = NodePath("../Player/Combat")
+QuestLog = NodePath("../Player/QuestLog")
+
+[node name="PauseMenu" parent="." node_paths=PackedStringArray("SaveSystem") instance=ExtResource("12_pause_menu")]
+SaveSystem = NodePath("../SaveSystem")
+
 [node name="Player" parent="." instance=ExtResource("1_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -4)
 
 [node name="Combat" parent="Player" node_paths=PackedStringArray("RespawnPoint")]
 RespawnPoint = NodePath("../../PlayerRespawnPoint")
+
