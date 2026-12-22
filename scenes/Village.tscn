@@ -8,12 +8,15 @@
 [ext_resource type="PackedScene" path="res://scenes/npcs/QuestGiver.tscn" id="6_quest_giver"]
 [ext_resource type="Resource" path="res://resources/quests/SkeletonsInVillage.tres" id="7_quest_skeletons"]
 [ext_resource type="PackedScene" path="res://scenes/props/TreeRound.tscn" id="8_tree_round"]
+[ext_resource type="PackedScene" path="res://scenes/props/VillageDecor.tscn" id="9_decor"]
+[ext_resource type="PackedScene" path="res://scenes/props/Woods.tscn" id="10_woods"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_day"]
-sky_top_color = Color(0.32, 0.52, 0.85, 1)
-sky_horizon_color = Color(0.7, 0.8, 0.9, 1)
-ground_bottom_color = Color(0.25, 0.22, 0.18, 1)
-ground_horizon_color = Color(0.7, 0.8, 0.9, 1)
+sky_top_color = Color(0.29, 0.5, 0.86, 1)
+sky_horizon_color = Color(0.78, 0.84, 0.88, 1)
+ground_bottom_color = Color(0.2, 0.26, 0.16, 1)
+ground_horizon_color = Color(0.78, 0.84, 0.88, 1)
+sun_angle_max = 20.0
 
 [sub_resource type="Sky" id="Sky_day"]
 sky_material = SubResource("SkyMaterial_day")
@@ -22,15 +25,46 @@ sky_material = SubResource("SkyMaterial_day")
 background_mode = 2
 sky = SubResource("Sky_day")
 ambient_light_source = 3
+ambient_light_energy = 0.6
 reflected_light_source = 2
 tonemap_mode = 2
+tonemap_exposure = 0.85
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.5
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.72, 0.8, 0.86, 1)
+fog_density = 0.006
+fog_sky_affect = 0.3
+adjustment_enabled = true
+adjustment_saturation = 1.1
+
+[sub_resource type="Gradient" id="Gradient_grass"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.24, 0.42, 0.17, 1, 0.33, 0.52, 0.22, 1, 0.42, 0.56, 0.24, 1)
+
+[sub_resource type="FastNoiseLite" id="Noise_grass"]
+frequency = 0.05
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture_grass"]
+width = 1024
+height = 1024
+seamless = true
+color_ramp = SubResource("Gradient_grass")
+noise = SubResource("Noise_grass")
 
 [sub_resource type="StandardMaterial3D" id="Material_grass"]
-albedo_color = Color(0.33, 0.52, 0.24, 1)
+albedo_texture = SubResource("NoiseTexture_grass")
+roughness = 0.95
+uv1_scale = Vector3(4, 4, 4)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
 material = SubResource("Material_grass")
-size = Vector2(60, 60)
+size = Vector2(160, 160)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
 size = Vector3(60, 1, 60)
@@ -48,6 +82,8 @@ environment = SubResource("Environment_village")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866, 0.383, -0.3214, 0, 0.6428, 0.766, 0.5, -0.6634, 0.5567, 0, 20, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.0
 shadow_enabled = true
 directional_shadow_max_distance = 80.0
 
@@ -82,6 +118,10 @@ shape = SubResource("BoxShape3D_wall_ew")
 
 [node name="House" parent="." instance=ExtResource("2_house")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+
+[node name="Decor" parent="." instance=ExtResource("9_decor")]
+
+[node name="Woods" parent="." instance=ExtResource("10_woods")]
 
 [node name="Trees" type="Node3D" parent="."]
 

@@ -1,0 +1,599 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/tree-crooked.glb" id="1_tree_crooked"]
+[ext_resource type="PackedScene" path="res://assets/kenney_mini-forest_1.0/Models/GLB format/tree-high.glb" id="2_tree_high"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/tree.glb" id="3_tree"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/tree-high-crooked.glb" id="4_tree_high_crooked"]
+[ext_resource type="PackedScene" path="res://assets/kenney_mini-forest_1.0/Models/GLB format/tree.glb" id="5_tree"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/tree-high.glb" id="6_tree_high"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/tree-high-round.glb" id="7_tree_high_round"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/rock-wide.glb" id="8_rock_wide"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/rock-small.glb" id="9_rock_small"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/rock-large.glb" id="10_rock_large"]
+
+[node name="Woods" type="Node3D"]
+
+[node name="Tree" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-0.4304, 0, 2.353, 0, 2.392, 0, -2.353, 0, -0.4304, -21.51, 0, -74.84)
+
+[node name="Tree2" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(-0.2823, 0, 3.193, 0, 3.206, 0, -3.193, 0, -0.2823, 23.4, 0, -37.77)
+
+[node name="Tree3" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-0.8364, 0, 2.602, 0, 2.733, 0, -2.602, 0, -0.8364, -61.54, 0, -15.07)
+
+[node name="Tree4" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(1.817, 0, 2.681, 0, 3.239, 0, -2.681, 0, 1.817, 19.45, 0, -62.33)
+
+[node name="Tree5" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(-1.253, 0, 2.423, 0, 2.728, 0, -2.423, 0, -1.253, 58.92, 0, 42.61)
+
+[node name="Tree6" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(2.423, 0, 3.11, 0, 3.942, 0, -3.11, 0, 2.423, 72.71, 0, -52.58)
+
+[node name="Tree7" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(-0.3098, 0, -2.974, 0, 2.99, 0, 2.974, 0, -0.3098, 48.73, 0, 32.25)
+
+[node name="Tree8" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(-2.845, 0, -1.3, 0, 3.128, 0, 1.3, 0, -2.845, 46.83, 0, -54.1)
+
+[node name="Tree9" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(3.042, 0, -2.441, 0, 3.901, 0, 2.441, 0, 3.042, 46.94, 0, -72.59)
+
+[node name="Tree10" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(2.902, 0, -0.764, 0, 3.001, 0, 0.764, 0, 2.902, -40.51, 0, -70.33)
+
+[node name="Tree11" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(-3.042, 0, 0.2097, 0, 3.049, 0, -0.2097, 0, -3.042, -67.38, 0, -72.17)
+
+[node name="Tree12" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(3.452, 0, -2.595, 0, 4.319, 0, 2.595, 0, 3.452, -74.5, 0, 44.65)
+
+[node name="Tree13" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-0.05301, 0, 4.084, 0, 4.084, 0, -4.084, 0, -0.05301, -61.21, 0, 3.899)
+
+[node name="Tree14" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.499, 0, 4.077, 0, 4.108, 0, -4.077, 0, 0.499, -63.83, 0, -35.17)
+
+[node name="Tree15" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(3.393, 0, 1.026, 0, 3.545, 0, -1.026, 0, 3.393, 51.83, 0, -63.49)
+
+[node name="Tree16" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(-0.05896, 0, 2.461, 0, 2.462, 0, -2.461, 0, -0.05896, 19.92, 0, -45.26)
+
+[node name="Tree17" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(-2.431, 0, 0.2734, 0, 2.447, 0, -0.2734, 0, -2.431, 36.48, 0, -29.34)
+
+[node name="Tree18" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-2.606, 0, -0.2674, 0, 2.62, 0, 0.2674, 0, -2.606, -60.07, 0, -42.35)
+
+[node name="Tree19" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(2.268, 0, 1.357, 0, 2.643, 0, -1.357, 0, 2.268, -57.22, 0, 59.05)
+
+[node name="Tree20" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-2.569, 0, 2.218, 0, 3.393, 0, -2.218, 0, -2.569, -63.53, 0, 0.9928)
+
+[node name="Tree21" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(1.85, 0, 2.285, 0, 2.94, 0, -2.285, 0, 1.85, 62.48, 0, 64.58)
+
+[node name="Tree22" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(1.981, 0, 1.695, 0, 2.608, 0, -1.695, 0, 1.981, -55.11, 0, 48.03)
+
+[node name="Tree23" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(-2.301, 0, 0.1238, 0, 2.304, 0, -0.1238, 0, -2.301, 56.42, 0, -15.89)
+
+[node name="Tree24" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(-1.188, 0, 2.123, 0, 2.433, 0, -2.123, 0, -1.188, -53.89, 0, -23.41)
+
+[node name="Tree25" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(2.508, 0, -1.795, 0, 3.084, 0, 1.795, 0, 2.508, -15.26, 0, 65.98)
+
+[node name="Tree26" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(2.124, 0, -1.083, 0, 2.384, 0, 1.083, 0, 2.124, -16.07, 0, 74.82)
+
+[node name="Tree27" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(1.218, 0, -2.082, 0, 2.412, 0, 2.082, 0, 1.218, 38.35, 0, 53.14)
+
+[node name="Tree28" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(-3.1, 0, 1.318, 0, 3.368, 0, -1.318, 0, -3.1, -32.16, 0, 65.34)
+
+[node name="Tree29" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(3.24, 0, -2.899, 0, 4.347, 0, 2.899, 0, 3.24, -27.66, 0, 40.98)
+
+[node name="Tree30" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(-0.5584, 0, -2.85, 0, 2.904, 0, 2.85, 0, -0.5584, 46.79, 0, 19.63)
+
+[node name="Tree31" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(1.919, 0, 2.275, 0, 2.976, 0, -2.275, 0, 1.919, -67.58, 0, 34.85)
+
+[node name="Tree32" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(-2.402, 0, 0.4279, 0, 2.44, 0, -0.4279, 0, -2.402, 55.42, 0, -2.164)
+
+[node name="Tree33" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(0.1975, 0, 2.74, 0, 2.747, 0, -2.74, 0, 0.1975, 35.85, 0, 71.44)
+
+[node name="Tree34" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(2.096, 0, -1.415, 0, 2.529, 0, 1.415, 0, 2.096, -57.04, 0, 21.48)
+
+[node name="Tree35" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(-3.228, 0, 1.055, 0, 3.396, 0, -1.055, 0, -3.228, -0.4386, 0, -42)
+
+[node name="Tree36" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-2.342, 0, -0.8529, 0, 2.492, 0, 0.8529, 0, -2.342, -54.06, 0, -46.14)
+
+[node name="Tree37" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-2.665, 0, 1.631, 0, 3.125, 0, -1.631, 0, -2.665, 46.4, 0, -44.68)
+
+[node name="Tree38" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(0.7152, 0, -2.792, 0, 2.882, 0, 2.792, 0, 0.7152, 70.15, 0, -56.12)
+
+[node name="Tree39" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(3.576, 0, -1.077, 0, 3.735, 0, 1.077, 0, 3.576, 59.52, 0, -17.32)
+
+[node name="Tree40" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-2.174, 0, 1.108, 0, 2.44, 0, -1.108, 0, -2.174, 52.3, 0, 55.93)
+
+[node name="Tree41" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(2.545, 0, 1.259, 0, 2.839, 0, -1.259, 0, 2.545, 39.55, 0, 45.64)
+
+[node name="Tree42" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(-2.446, 0, -0.3419, 0, 2.47, 0, 0.3419, 0, -2.446, -7.657, 0, 42.47)
+
+[node name="Tree43" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(2.294, 0, -3.327, 0, 4.041, 0, 3.327, 0, 2.294, 27.31, 0, 66.22)
+
+[node name="Tree44" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(0.6466, 0, -3.182, 0, 3.247, 0, 3.182, 0, 0.6466, 59.23, 0, -62.25)
+
+[node name="Tree45" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(3.943, 0, -0.961, 0, 4.058, 0, 0.961, 0, 3.943, -40.11, 0, 62.99)
+
+[node name="Tree46" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-2.35, 0, -0.3597, 0, 2.377, 0, 0.3597, 0, -2.35, -9.385, 0, 39.58)
+
+[node name="Tree47" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(2.89, 0, -0.07504, 0, 2.891, 0, 0.07504, 0, 2.89, -41.46, 0, 15.16)
+
+[node name="Tree48" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(-4.208, 0, 0.6648, 0, 4.261, 0, -0.6648, 0, -4.208, -33.21, 0, -27.55)
+
+[node name="Tree49" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-1.082, 0, 2.878, 0, 3.075, 0, -2.878, 0, -1.082, -39.78, 0, -37.94)
+
+[node name="Tree50" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(3.472, 0, 1.939, 0, 3.977, 0, -1.939, 0, 3.472, -71.73, 0, -0.2535)
+
+[node name="Tree51" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(2.491, 0, 0.5418, 0, 2.549, 0, -0.5418, 0, 2.491, -40.82, 0, -11.35)
+
+[node name="Tree52" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(1.991, 0, -2.94, 0, 3.551, 0, 2.94, 0, 1.991, 27.39, 0, -45.29)
+
+[node name="Tree53" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(0.4576, 0, 2.513, 0, 2.554, 0, -2.513, 0, 0.4576, -44.94, 0, 39.88)
+
+[node name="Tree54" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(-3.271, 0, 0.3132, 0, 3.286, 0, -0.3132, 0, -3.271, 67.79, 0, -0.6353)
+
+[node name="Tree55" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(-1.928, 0, 1.53, 0, 2.461, 0, -1.53, 0, -1.928, 61.56, 0, -66.54)
+
+[node name="Tree56" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(-0.694, 0, -2.668, 0, 2.757, 0, 2.668, 0, -0.694, -43.06, 0, 71.12)
+
+[node name="Tree57" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-0.4714, 0, -4.234, 0, 4.26, 0, 4.234, 0, -0.4714, -47.38, 0, -7.554)
+
+[node name="Tree58" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(-1.448, 0, -2.05, 0, 2.51, 0, 2.05, 0, -1.448, 74.63, 0, 64.74)
+
+[node name="Tree59" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(-1.788, 0, 3.18, 0, 3.649, 0, -3.18, 0, -1.788, -28.23, 0, 33.81)
+
+[node name="Tree60" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(-2.093, 0, 1.151, 0, 2.389, 0, -1.151, 0, -2.093, -49.61, 0, -74.57)
+
+[node name="Tree61" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(-2.139, 0, 2.706, 0, 3.449, 0, -2.706, 0, -2.139, 57.78, 0, 9.169)
+
+[node name="Tree62" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-0.6701, 0, -2.301, 0, 2.397, 0, 2.301, 0, -0.6701, 48.24, 0, 48.3)
+
+[node name="Tree63" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-1.65, 0, 1.894, 0, 2.512, 0, -1.894, 0, -1.65, -45.64, 0, 6.229)
+
+[node name="Tree64" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-1.818, 0, -1.82, 0, 2.573, 0, 1.82, 0, -1.818, 59.55, 0, -70.46)
+
+[node name="Tree65" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-0.05017, 0, -2.582, 0, 2.583, 0, 2.582, 0, -0.05017, -5.392, 0, 45.5)
+
+[node name="Tree66" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(2.554, 0, -0.7721, 0, 2.668, 0, 0.7721, 0, 2.554, 59.78, 0, -24.14)
+
+[node name="Tree67" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(0.2372, 0, 2.315, 0, 2.327, 0, -2.315, 0, 0.2372, 14.34, 0, 45.85)
+
+[node name="Tree68" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(1.301, 0, -3.038, 0, 3.305, 0, 3.038, 0, 1.301, 68.09, 0, -17.02)
+
+[node name="Tree69" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-0.2375, 0, -3.174, 0, 3.183, 0, 3.174, 0, -0.2375, -55.09, 0, -0.5189)
+
+[node name="Tree70" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(1.642, 0, -1.964, 0, 2.56, 0, 1.964, 0, 1.642, 48.41, 0, 40.92)
+
+[node name="Tree71" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(2.318, 0, 0.5005, 0, 2.371, 0, -0.5005, 0, 2.318, -16.25, 0, -51.01)
+
+[node name="Tree72" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(2.238, 0, 1.306, 0, 2.591, 0, -1.306, 0, 2.238, 72.04, 0, 57.52)
+
+[node name="Tree73" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(2.029, 0, 3.867, 0, 4.367, 0, -3.867, 0, 2.029, -60.54, 0, -0.2287)
+
+[node name="Tree74" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-3.382, 0, -0.8297, 0, 3.482, 0, 0.8297, 0, -3.382, -55.06, 0, -5.861)
+
+[node name="Tree75" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(-1.14, 0, 4.052, 0, 4.209, 0, -4.052, 0, -1.14, 41.08, 0, 38.93)
+
+[node name="Tree76" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(0.2297, 0, 2.494, 0, 2.504, 0, -2.494, 0, 0.2297, 35.71, 0, -45.12)
+
+[node name="Tree77" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(-2.11, 0, 1.618, 0, 2.659, 0, -1.618, 0, -2.11, -32.8, 0, 61.14)
+
+[node name="Tree78" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(2.433, 0, 1.779, 0, 3.015, 0, -1.779, 0, 2.433, 73.87, 0, 1.099)
+
+[node name="Tree79" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(1.181, 0, -2.563, 0, 2.822, 0, 2.563, 0, 1.181, -5.413, 0, -69.45)
+
+[node name="Tree80" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(0.3526, 0, 3.245, 0, 3.265, 0, -3.245, 0, 0.3526, 51.08, 0, 62.16)
+
+[node name="Tree81" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(3.526, 0, -1.667, 0, 3.9, 0, 1.667, 0, 3.526, -67.44, 0, 15.07)
+
+[node name="Tree82" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(0.4563, 0, -2.928, 0, 2.963, 0, 2.928, 0, 0.4563, -19.16, 0, 54.92)
+
+[node name="Tree83" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-2.86, 0, -2.674, 0, 3.915, 0, 2.674, 0, -2.86, 24.71, 0, -74.05)
+
+[node name="Tree84" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(2.349, 0, -0.009343, 0, 2.349, 0, 0.009343, 0, 2.349, -42.35, 0, -19.69)
+
+[node name="Tree85" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(-1.571, 0, -3.231, 0, 3.593, 0, 3.231, 0, -1.571, 62.09, 0, 47.21)
+
+[node name="Tree86" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(-2.334, 0, 0.06785, 0, 2.335, 0, -0.06785, 0, -2.334, -47.23, 0, -28.17)
+
+[node name="Tree87" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(2.524, 0, 1.627, 0, 3.003, 0, -1.627, 0, 2.524, 44.38, 0, 24.6)
+
+[node name="Tree88" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-1.679, 0, -2.942, 0, 3.387, 0, 2.942, 0, -1.679, -50.45, 0, 29.31)
+
+[node name="Tree89" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-2.416, 0, 3.036, 0, 3.88, 0, -3.036, 0, -2.416, -12.32, 0, -67.3)
+
+[node name="Tree90" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(1.187, 0, 3.438, 0, 3.637, 0, -3.438, 0, 1.187, -12.53, 0, 54.64)
+
+[node name="Tree91" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(2.044, 0, 1.305, 0, 2.425, 0, -1.305, 0, 2.044, -74.12, 0, 60.24)
+
+[node name="Tree92" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-1.848, 0, -2.244, 0, 2.907, 0, 2.244, 0, -1.848, 40.96, 0, -55.5)
+
+[node name="Tree93" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(1.171, 0, 2.184, 0, 2.478, 0, -2.184, 0, 1.171, 0.6695, 0, -53.12)
+
+[node name="Tree94" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(4.073, 0, -0.8733, 0, 4.166, 0, 0.8733, 0, 4.073, -64.94, 0, -17.44)
+
+[node name="Tree95" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-3.353, 0, 0.3703, 0, 3.373, 0, -0.3703, 0, -3.353, -45.4, 0, -56)
+
+[node name="Tree96" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-0.5671, 0, -2.327, 0, 2.395, 0, 2.327, 0, -0.5671, -66.99, 0, 63.93)
+
+[node name="Tree97" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.7261, 0, 4.079, 0, 4.143, 0, -4.079, 0, 0.7261, 28.23, 0, 58.67)
+
+[node name="Tree98" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(-3.456, 0, -1.499, 0, 3.768, 0, 1.499, 0, -3.456, -14.33, 0, 51.95)
+
+[node name="Tree99" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(-0.41, 0, -2.539, 0, 2.572, 0, 2.539, 0, -0.41, -51.53, 0, -21.12)
+
+[node name="Tree100" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-1.361, 0, 2.712, 0, 3.035, 0, -2.712, 0, -1.361, 9.351, 0, 38.62)
+
+[node name="Tree101" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-3.219, 0, -1.832, 0, 3.704, 0, 1.832, 0, -3.219, 52.35, 0, 41.71)
+
+[node name="Tree102" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-2.655, 0, 0.9259, 0, 2.812, 0, -0.9259, 0, -2.655, -71.49, 0, 17.83)
+
+[node name="Tree103" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(-3.366, 0, 0.5771, 0, 3.415, 0, -0.5771, 0, -3.366, 17.79, 0, 47.85)
+
+[node name="Tree104" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(0.8651, 0, -2.56, 0, 2.702, 0, 2.56, 0, 0.8651, -58.94, 0, -55.73)
+
+[node name="Tree105" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-0.6695, 0, -3.513, 0, 3.576, 0, 3.513, 0, -0.6695, -68.9, 0, -55.46)
+
+[node name="Tree106" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(0.637, 0, -2.95, 0, 3.018, 0, 2.95, 0, 0.637, -63, 0, 37.81)
+
+[node name="Tree107" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(1.226, 0, -2.853, 0, 3.105, 0, 2.853, 0, 1.226, -71.12, 0, -65.04)
+
+[node name="Tree108" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(0.9722, 0, -2.429, 0, 2.617, 0, 2.429, 0, 0.9722, -45.94, 0, 72.26)
+
+[node name="Tree109" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(3.956, 0, 1.726, 0, 4.317, 0, -1.726, 0, 3.956, 44.25, 0, 27.92)
+
+[node name="Tree110" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(-2.012, 0, -1.734, 0, 2.656, 0, 1.734, 0, -2.012, -22.37, 0, 38.43)
+
+[node name="Tree111" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(2.495, 0, -1.383, 0, 2.852, 0, 1.383, 0, 2.495, 60.76, 0, -6.54)
+
+[node name="Tree112" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(-1.777, 0, 1.844, 0, 2.561, 0, -1.844, 0, -1.777, -43.75, 0, -35.57)
+
+[node name="Tree113" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-1.857, 0, -3.904, 0, 4.324, 0, 3.904, 0, -1.857, -45.16, 0, -14.48)
+
+[node name="Tree114" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(0.3942, 0, -3.495, 0, 3.517, 0, 3.495, 0, 0.3942, 59.31, 0, -49.69)
+
+[node name="Tree115" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(-3.711, 0, -0.4969, 0, 3.744, 0, 0.4969, 0, -3.711, -67.71, 0, 53.74)
+
+[node name="Tree116" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(1.075, 0, -3.512, 0, 3.673, 0, 3.512, 0, 1.075, -37.2, 0, 5.355)
+
+[node name="Tree117" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(-1.194, 0, 2.151, 0, 2.461, 0, -2.151, 0, -1.194, -35.29, 0, 73.57)
+
+[node name="Tree118" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(2.976, 0, 0.9312, 0, 3.118, 0, -0.9312, 0, 2.976, -62.79, 0, -40.49)
+
+[node name="Tree119" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(2.981, 0, -3.18, 0, 4.359, 0, 3.18, 0, 2.981, 47.97, 0, -36.95)
+
+[node name="Tree120" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(3.13, 0, 0.6745, 0, 3.202, 0, -0.6745, 0, 3.13, 64.27, 0, 59.36)
+
+[node name="Tree121" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-1.811, 0, 2.082, 0, 2.759, 0, -2.082, 0, -1.811, -52.6, 0, 17.41)
+
+[node name="Tree122" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(2.989, 0, 0.4211, 0, 3.018, 0, -0.4211, 0, 2.989, -67.83, 0, -1.741)
+
+[node name="Tree123" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-2.811, 0, -0.6068, 0, 2.875, 0, 0.6068, 0, -2.811, -74.61, 0, -21.76)
+
+[node name="Tree124" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(2.499, 0, 2.823, 0, 3.77, 0, -2.823, 0, 2.499, -54.94, 0, -20.06)
+
+[node name="Tree125" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(2.575, 0, 1.088, 0, 2.796, 0, -1.088, 0, 2.575, 65.49, 0, -38.46)
+
+[node name="Tree126" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(-0.2427, 0, 2.731, 0, 2.742, 0, -2.731, 0, -0.2427, -53.3, 0, 24.82)
+
+[node name="Tree127" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(-2.721, 0, -1.835, 0, 3.282, 0, 1.835, 0, -2.721, -73.28, 0, 21.74)
+
+[node name="Tree128" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(-2.531, 0, -2.157, 0, 3.326, 0, 2.157, 0, -2.531, -47.15, 0, -51.12)
+
+[node name="Tree129" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-1.964, 0, -1.579, 0, 2.519, 0, 1.579, 0, -1.964, 23.52, 0, -45.41)
+
+[node name="Tree130" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(-1.669, 0, -1.683, 0, 2.37, 0, 1.683, 0, -1.669, 47.01, 0, -48.8)
+
+[node name="Tree131" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(3.084, 0, 0.1231, 0, 3.087, 0, -0.1231, 0, 3.084, 74.11, 0, 33.65)
+
+[node name="Tree132" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-1.34, 0, -1.977, 0, 2.389, 0, 1.977, 0, -1.34, 51.66, 0, 36.78)
+
+[node name="Tree133" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(2.48, 0, 0.6168, 0, 2.556, 0, -0.6168, 0, 2.48, -48.69, 0, 74.49)
+
+[node name="Tree134" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-2.15, 0, -2.455, 0, 3.263, 0, 2.455, 0, -2.15, 29.27, 0, 51.8)
+
+[node name="Tree135" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(2.932, 0, -0.6622, 0, 3.006, 0, 0.6622, 0, 2.932, 62.59, 0, 70.78)
+
+[node name="Tree136" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(2.05, 0, -1.408, 0, 2.487, 0, 1.408, 0, 2.05, -42.45, 0, 57.01)
+
+[node name="Tree137" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(-1.447, 0, 2.765, 0, 3.121, 0, -2.765, 0, -1.447, 51.26, 0, -44.58)
+
+[node name="Tree138" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(1.618, 0, -2.183, 0, 2.717, 0, 2.183, 0, 1.618, 57.02, 0, -25.72)
+
+[node name="Tree139" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-1.049, 0, -3.048, 0, 3.224, 0, 3.048, 0, -1.049, 51.23, 0, 5.453)
+
+[node name="Tree140" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(2.601, 0, -2.313, 0, 3.481, 0, 2.313, 0, 2.601, 53.63, 0, -9.418)
+
+[node name="Tree141" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(2.017, 0, -1.274, 0, 2.386, 0, 1.274, 0, 2.017, 43.38, 0, -16.27)
+
+[node name="Tree142" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(1.572, 0, 2.537, 0, 2.984, 0, -2.537, 0, 1.572, -53.31, 0, -70.96)
+
+[node name="Tree143" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-0.8323, 0, -2.193, 0, 2.346, 0, 2.193, 0, -0.8323, 71.61, 0, 30.11)
+
+[node name="Tree144" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(0.9845, 0, 2.98, 0, 3.138, 0, -2.98, 0, 0.9845, 35.52, 0, -65.14)
+
+[node name="Tree145" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(2.205, 0, -2.427, 0, 3.279, 0, 2.427, 0, 2.205, 68.19, 0, 5.084)
+
+[node name="Tree146" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(0.091, 0, -4.292, 0, 4.293, 0, 4.292, 0, 0.091, -58.2, 0, -69.84)
+
+[node name="Tree147" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-1.447, 0, 3.127, 0, 3.446, 0, -3.127, 0, -1.447, -55.1, 0, 43.8)
+
+[node name="Tree148" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(3.171, 0, 0.9947, 0, 3.323, 0, -0.9947, 0, 3.171, -11.44, 0, -71.86)
+
+[node name="Tree149" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(-4.356, 0, -0.09531, 0, 4.357, 0, 0.09531, 0, -4.356, 38.98, 0, 61.55)
+
+[node name="Tree150" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(3.107, 0, 0.6177, 0, 3.168, 0, -0.6177, 0, 3.107, 52.71, 0, 17.74)
+
+[node name="Tree151" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-2.99, 0, -0.7199, 0, 3.075, 0, 0.7199, 0, -2.99, 2.793, 0, -60.26)
+
+[node name="Tree152" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(-2.75, 0, -0.4053, 0, 2.78, 0, 0.4053, 0, -2.75, -61.37, 0, 47.97)
+
+[node name="Tree153" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-2.301, 0, 0.1364, 0, 2.305, 0, -0.1364, 0, -2.301, -31.75, 0, 37.58)
+
+[node name="Tree154" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(-3.338, 0, -0.313, 0, 3.353, 0, 0.313, 0, -3.338, -47.32, 0, -0.8128)
+
+[node name="Tree155" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(-1.087, 0, -3.283, 0, 3.458, 0, 3.283, 0, -1.087, 11.7, 0, -51.17)
+
+[node name="Tree156" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-4.112, 0, 0.2576, 0, 4.12, 0, -0.2576, 0, -4.112, -0.2527, 0, -58.51)
+
+[node name="Tree157" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-1.84, 0, 2.358, 0, 2.991, 0, -2.358, 0, -1.84, 73.67, 0, 9.188)
+
+[node name="Tree158" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-2.308, 0, -2.471, 0, 3.381, 0, 2.471, 0, -2.308, 60.18, 0, 0.1785)
+
+[node name="Tree159" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(0.05128, 0, -3.13, 0, 3.13, 0, 3.13, 0, 0.05128, 66.59, 0, -55.97)
+
+[node name="Tree160" parent="." instance=ExtResource("2_tree_high")]
+transform = Transform3D(-3.531, 0, -1.233, 0, 3.74, 0, 1.233, 0, -3.531, -26, 0, -51.7)
+
+[node name="Tree161" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(-2.369, 0, 0.58, 0, 2.439, 0, -0.58, 0, -2.369, 28.36, 0, -36.42)
+
+[node name="Tree162" parent="." instance=ExtResource("6_tree_high")]
+transform = Transform3D(0.07093, 0, -2.593, 0, 2.594, 0, 2.593, 0, 0.07093, 57.77, 0, -39.31)
+
+[node name="Tree163" parent="." instance=ExtResource("7_tree_high_round")]
+transform = Transform3D(-1.165, 0, 2.186, 0, 2.477, 0, -2.186, 0, -1.165, 33.47, 0, 15.43)
+
+[node name="Tree164" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-2.479, 0, 2.212, 0, 3.322, 0, -2.212, 0, -2.479, 34.31, 0, -59.73)
+
+[node name="Tree165" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-0.5273, 0, 3.518, 0, 3.557, 0, -3.518, 0, -0.5273, 72.57, 0, 44.23)
+
+[node name="Tree166" parent="." instance=ExtResource("1_tree_crooked")]
+transform = Transform3D(-1.881, 0, 1.388, 0, 2.337, 0, -1.388, 0, -1.881, -32.88, 0, 57.79)
+
+[node name="Tree167" parent="." instance=ExtResource("4_tree_high_crooked")]
+transform = Transform3D(3.11, 0, 0.1078, 0, 3.112, 0, -0.1078, 0, 3.11, -5.508, 0, -53.73)
+
+[node name="Tree168" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(-0.03127, 0, -3.889, 0, 3.889, 0, 3.889, 0, -0.03127, -38.66, 0, 52.93)
+
+[node name="Tree169" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(2.854, 0, -2.778, 0, 3.983, 0, 2.778, 0, 2.854, -11.83, 0, -40.72)
+
+[node name="Tree170" parent="." instance=ExtResource("3_tree")]
+transform = Transform3D(-1.077, 0, 2.584, 0, 2.799, 0, -2.584, 0, -1.077, -40.71, 0, -47.77)
+
+[node name="Rock" parent="." instance=ExtResource("8_rock_wide")]
+transform = Transform3D(0.1019, 0, 2.098, 0, 2.1, 0, -2.098, 0, 0.1019, 15.39, 0, -48.26)
+
+[node name="Rock2" parent="." instance=ExtResource("8_rock_wide")]
+transform = Transform3D(-1.52, 0, 0.1678, 0, 1.529, 0, -0.1678, 0, -1.52, 25.52, 0, -41.22)
+
+[node name="Rock3" parent="." instance=ExtResource("9_rock_small")]
+transform = Transform3D(1.604, 0, -0.7584, 0, 1.775, 0, 0.7584, 0, 1.604, 43.02, 0, 2.19)
+
+[node name="Rock4" parent="." instance=ExtResource("8_rock_wide")]
+transform = Transform3D(1.402, 0, -2.496, 0, 2.862, 0, 2.496, 0, 1.402, 18.54, 0, 33.38)
+
+[node name="Rock5" parent="." instance=ExtResource("10_rock_large")]
+transform = Transform3D(1.421, 0, 2.263, 0, 2.673, 0, -2.263, 0, 1.421, -47.23, 0, -29.85)
+
+[node name="Rock6" parent="." instance=ExtResource("10_rock_large")]
+transform = Transform3D(1.248, 0, -1.794, 0, 2.185, 0, 1.794, 0, 1.248, 52.87, 0, 2.306)
+
+[node name="Rock7" parent="." instance=ExtResource("10_rock_large")]
+transform = Transform3D(-1.763, 0, -2.102, 0, 2.743, 0, 2.102, 0, -1.763, -35.4, 0, -2.912)
+
+[node name="Rock8" parent="." instance=ExtResource("9_rock_small")]
+transform = Transform3D(0.9187, 0, 2.077, 0, 2.271, 0, -2.077, 0, 0.9187, 53.76, 0, -34.79)
+
+[node name="Rock9" parent="." instance=ExtResource("9_rock_small")]
+transform = Transform3D(-0.9737, 0, 1.251, 0, 1.585, 0, -1.251, 0, -0.9737, 51.92, 0, 27.49)
+
+[node name="Rock10" parent="." instance=ExtResource("8_rock_wide")]
+transform = Transform3D(-1.74, 0, -1.812, 0, 2.512, 0, 1.812, 0, -1.74, -58.4, 0, -9.77)
+
+[node name="Rock11" parent="." instance=ExtResource("8_rock_wide")]
+transform = Transform3D(-0.1627, 0, -2.905, 0, 2.91, 0, 2.905, 0, -0.1627, 9.621, 0, -46.89)
+
+[node name="Rock12" parent="." instance=ExtResource("8_rock_wide")]
+transform = Transform3D(-1.697, 0, 0.4144, 0, 1.747, 0, -0.4144, 0, -1.697, 3.249, 0, -33.73)
+
+[node name="Rock13" parent="." instance=ExtResource("9_rock_small")]
+transform = Transform3D(0.8624, 0, 2.307, 0, 2.463, 0, -2.307, 0, 0.8624, 51.53, 0, -51.73)
+
+[node name="Rock14" parent="." instance=ExtResource("10_rock_large")]
+transform = Transform3D(-1.482, 0, 1.962, 0, 2.458, 0, -1.962, 0, -1.482, 26.48, 0, 37.76)
+
+[node name="Rock15" parent="." instance=ExtResource("8_rock_wide")]
+transform = Transform3D(2.639, 0, -0.07241, 0, 2.64, 0, 0.07241, 0, 2.639, 38.25, 0, 37.94)
+
+[node name="Rock16" parent="." instance=ExtResource("8_rock_wide")]
+transform = Transform3D(-1.695, 0, 2.198, 0, 2.776, 0, -2.198, 0, -1.695, 17.95, 0, 33.58)
+
+[node name="Rock17" parent="." instance=ExtResource("9_rock_small")]
+transform = Transform3D(0.6113, 0, -1.943, 0, 2.037, 0, 1.943, 0, 0.6113, -37.69, 0, -59.68)
+
+[node name="Rock18" parent="." instance=ExtResource("10_rock_large")]
+transform = Transform3D(2.504, 0, -1.212, 0, 2.782, 0, 1.212, 0, 2.504, -49.75, 0, 47.64)
+
+[node name="Rock19" parent="." instance=ExtResource("8_rock_wide")]
+transform = Transform3D(0.3589, 0, -1.673, 0, 1.711, 0, 1.673, 0, 0.3589, -53.15, 0, 39.35)
+
+[node name="Rock20" parent="." instance=ExtResource("10_rock_large")]
+transform = Transform3D(-1.001, 0, -1.513, 0, 1.815, 0, 1.513, 0, -1.001, 39.76, 0, 15.98)
+
+[node name="Rock21" parent="." instance=ExtResource("9_rock_small")]
+transform = Transform3D(1.377, 0, 1.02, 0, 1.714, 0, -1.02, 0, 1.377, -51.36, 0, -24.84)
+
+[node name="Rock22" parent="." instance=ExtResource("8_rock_wide")]
+transform = Transform3D(0.3898, 0, -1.77, 0, 1.813, 0, 1.77, 0, 0.3898, -31.96, 0, 33.16)
+
+[node name="Rock23" parent="." instance=ExtResource("9_rock_small")]
+transform = Transform3D(0.6468, 0, -2.681, 0, 2.758, 0, 2.681, 0, 0.6468, 57.26, 0, -49.15)
+
+[node name="Rock24" parent="." instance=ExtResource("9_rock_small")]
+transform = Transform3D(2.429, 0, 1.307, 0, 2.759, 0, -1.307, 0, 2.429, -36.32, 0, 23.14)
+
+[node name="Rock25" parent="." instance=ExtResource("10_rock_large")]
+transform = Transform3D(-0.1668, 0, 1.844, 0, 1.851, 0, -1.844, 0, -0.1668, 20.55, 0, -45.96)
