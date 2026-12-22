@@ -1,0 +1,1165 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/fence.glb" id="1_fence"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/fence-broken.glb" id="2_fence_broken"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/fence-gate.glb" id="3_fence_gate"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/lantern.glb" id="4_lantern"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/fountain-round-detail.glb" id="5_fountain_round_detail"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/cart.glb" id="6_cart"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/stall-red.glb" id="7_stall_red"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/stall-bench.glb" id="8_stall_bench"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/stall-stool.glb" id="9_stall_stool"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/wheel.glb" id="10_wheel"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/hedge-large.glb" id="11_hedge_large"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/banner-red.glb" id="12_banner_red"]
+[ext_resource type="PackedScene" path="res://assets/kenney_mini-forest_1.0/Models/GLB format/target.glb" id="13_target"]
+[ext_resource type="PackedScene" path="res://assets/kenney_mini-forest_1.0/Models/GLB format/tent.glb" id="14_tent"]
+[ext_resource type="PackedScene" path="res://assets/kenney_mini-forest_1.0/Models/GLB format/flag.glb" id="15_flag"]
+[ext_resource type="PackedScene" path="res://assets/kenney_mini-forest_1.0/Models/GLB format/stones.glb" id="16_stones"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/rock-large.glb" id="17_rock_large"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/rock-wide.glb" id="18_rock_wide"]
+[ext_resource type="PackedScene" path="res://assets/kenney_fantasy-town-kit_2.0/Models/GLB format/rock-small.glb" id="19_rock_small"]
+[ext_resource type="PackedScene" path="res://assets/kenney_mini-forest_1.0/Models/GLB format/patch-dirt.glb" id="20_patch_dirt"]
+[ext_resource type="PackedScene" path="res://assets/kenney_mini-forest_1.0/Models/GLB format/patch-grass.glb" id="21_patch_grass"]
+[ext_resource type="PackedScene" path="res://assets/kenney_mini-forest_1.0/Models/GLB format/plant.glb" id="22_plant"]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.36, 0.27, 0.18, 1, 0.47, 0.37, 0.25, 1, 0.56, 0.46, 0.32, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2"]
+frequency = 0.08
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3"]
+width = 512
+height = 512
+seamless = true
+color_ramp = SubResource("Gradient_1")
+noise = SubResource("FastNoiseLite_2")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_texture = SubResource("NoiseTexture2D_3")
+roughness = 1.0
+uv1_triplanar = true
+uv1_scale = Vector3(0.15, 0.15, 0.15)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5"]
+material = SubResource("StandardMaterial3D_4")
+size = Vector2(3.6, 84)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6"]
+material = SubResource("StandardMaterial3D_4")
+size = Vector2(8, 5)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7"]
+radius = 0.12
+height = 2.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8"]
+radius = 1.9
+height = 1.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+size = Vector3(1.6, 1.4, 3.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(2.5, 3, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(0.6, 1.2, 1.2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_12"]
+radius = 0.5
+height = 1.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
+size = Vector3(3.6, 3, 3.2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_14"]
+radius = 1.5
+height = 4
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_15"]
+radius = 1.35
+height = 3.6
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_16"]
+radius = 1.8
+height = 4.8
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_17"]
+radius = 1.65
+height = 4.4
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_18"]
+radius = 1.2
+height = 3.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_19"]
+radius = 1.95
+height = 5.2
+
+[node name="VillageDecor" type="Node3D"]
+
+[node name="Fence" type="Node3D" parent="."]
+
+[node name="Piece" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, -27.75)
+
+[node name="Model" parent="Fence/Piece" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece2" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, -27.75)
+
+[node name="Model" parent="Fence/Piece2" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece3" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -27.75, 0, -29)
+
+[node name="Model" parent="Fence/Piece3" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece4" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -27.75, 0, 29)
+
+[node name="Model" parent="Fence/Piece4" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece5" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, -25.25)
+
+[node name="Model" parent="Fence/Piece5" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece6" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, -25.25)
+
+[node name="Model" parent="Fence/Piece6" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece7" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -25.25, 0, -29)
+
+[node name="Model" parent="Fence/Piece7" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece8" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -25.25, 0, 29)
+
+[node name="Model" parent="Fence/Piece8" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece9" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, -22.75)
+
+[node name="Model" parent="Fence/Piece9" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece10" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, -22.75)
+
+[node name="Model" parent="Fence/Piece10" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece11" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -22.75, 0, -29)
+
+[node name="Model" parent="Fence/Piece11" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece12" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -22.75, 0, 29)
+
+[node name="Model" parent="Fence/Piece12" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece13" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, -20.25)
+
+[node name="Model" parent="Fence/Piece13" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece14" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, -20.25)
+
+[node name="Model" parent="Fence/Piece14" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece15" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -20.25, 0, -29)
+
+[node name="Model" parent="Fence/Piece15" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece16" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -20.25, 0, 29)
+
+[node name="Model" parent="Fence/Piece16" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece17" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, -17.75)
+
+[node name="Model" parent="Fence/Piece17" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece18" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, -17.75)
+
+[node name="Model" parent="Fence/Piece18" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece19" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -17.75, 0, -29)
+
+[node name="Model" parent="Fence/Piece19" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece20" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -17.75, 0, 29)
+
+[node name="Model" parent="Fence/Piece20" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece21" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, -15.25)
+
+[node name="Model" parent="Fence/Piece21" instance=ExtResource("2_fence_broken")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece22" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, -15.25)
+
+[node name="Model" parent="Fence/Piece22" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece23" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -15.25, 0, -29)
+
+[node name="Model" parent="Fence/Piece23" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece24" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -15.25, 0, 29)
+
+[node name="Model" parent="Fence/Piece24" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece25" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, -12.75)
+
+[node name="Model" parent="Fence/Piece25" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece26" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, -12.75)
+
+[node name="Model" parent="Fence/Piece26" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece27" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -12.75, 0, -29)
+
+[node name="Model" parent="Fence/Piece27" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece28" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -12.75, 0, 29)
+
+[node name="Model" parent="Fence/Piece28" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece29" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, -10.25)
+
+[node name="Model" parent="Fence/Piece29" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece30" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, -10.25)
+
+[node name="Model" parent="Fence/Piece30" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece31" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -10.25, 0, -29)
+
+[node name="Model" parent="Fence/Piece31" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece32" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -10.25, 0, 29)
+
+[node name="Model" parent="Fence/Piece32" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece33" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, -7.75)
+
+[node name="Model" parent="Fence/Piece33" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece34" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, -7.75)
+
+[node name="Model" parent="Fence/Piece34" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece35" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -7.75, 0, -29)
+
+[node name="Model" parent="Fence/Piece35" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece36" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -7.75, 0, 29)
+
+[node name="Model" parent="Fence/Piece36" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece37" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, -5.25)
+
+[node name="Model" parent="Fence/Piece37" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece38" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, -5.25)
+
+[node name="Model" parent="Fence/Piece38" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece39" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -5.25, 0, -29)
+
+[node name="Model" parent="Fence/Piece39" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece40" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -5.25, 0, 29)
+
+[node name="Model" parent="Fence/Piece40" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece41" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, -2.75)
+
+[node name="Model" parent="Fence/Piece41" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece42" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, -2.75)
+
+[node name="Model" parent="Fence/Piece42" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece43" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -2.75, 0, -29)
+
+[node name="Model" parent="Fence/Piece43" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece44" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -2.75, 0, 29)
+
+[node name="Model" parent="Fence/Piece44" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece45" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, -0.25)
+
+[node name="Model" parent="Fence/Piece45" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece46" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, -0.25)
+
+[node name="Model" parent="Fence/Piece46" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece47" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -0.25, 0, -29)
+
+[node name="Model" parent="Fence/Piece47" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece48" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -0.25, 0, 29)
+
+[node name="Model" parent="Fence/Piece48" instance=ExtResource("3_fence_gate")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece49" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, 2.25)
+
+[node name="Model" parent="Fence/Piece49" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece50" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, 2.25)
+
+[node name="Model" parent="Fence/Piece50" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece51" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 2.25, 0, -29)
+
+[node name="Model" parent="Fence/Piece51" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece52" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 2.25, 0, 29)
+
+[node name="Model" parent="Fence/Piece52" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece53" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, 4.75)
+
+[node name="Model" parent="Fence/Piece53" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece54" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, 4.75)
+
+[node name="Model" parent="Fence/Piece54" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece55" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 4.75, 0, -29)
+
+[node name="Model" parent="Fence/Piece55" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece56" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 4.75, 0, 29)
+
+[node name="Model" parent="Fence/Piece56" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece57" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, 7.25)
+
+[node name="Model" parent="Fence/Piece57" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece58" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, 7.25)
+
+[node name="Model" parent="Fence/Piece58" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece59" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 7.25, 0, -29)
+
+[node name="Model" parent="Fence/Piece59" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece60" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 7.25, 0, 29)
+
+[node name="Model" parent="Fence/Piece60" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece61" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, 9.75)
+
+[node name="Model" parent="Fence/Piece61" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece62" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, 9.75)
+
+[node name="Model" parent="Fence/Piece62" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece63" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 9.75, 0, -29)
+
+[node name="Model" parent="Fence/Piece63" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece64" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 9.75, 0, 29)
+
+[node name="Model" parent="Fence/Piece64" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece65" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, 12.25)
+
+[node name="Model" parent="Fence/Piece65" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece66" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, 12.25)
+
+[node name="Model" parent="Fence/Piece66" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece67" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 12.25, 0, -29)
+
+[node name="Model" parent="Fence/Piece67" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece68" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 12.25, 0, 29)
+
+[node name="Model" parent="Fence/Piece68" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece69" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, 14.75)
+
+[node name="Model" parent="Fence/Piece69" instance=ExtResource("2_fence_broken")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece70" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, 14.75)
+
+[node name="Model" parent="Fence/Piece70" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece71" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 14.75, 0, -29)
+
+[node name="Model" parent="Fence/Piece71" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece72" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 14.75, 0, 29)
+
+[node name="Model" parent="Fence/Piece72" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece73" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, 17.25)
+
+[node name="Model" parent="Fence/Piece73" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece74" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, 17.25)
+
+[node name="Model" parent="Fence/Piece74" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece75" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 17.25, 0, -29)
+
+[node name="Model" parent="Fence/Piece75" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece76" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 17.25, 0, 29)
+
+[node name="Model" parent="Fence/Piece76" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece77" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, 19.75)
+
+[node name="Model" parent="Fence/Piece77" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece78" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, 19.75)
+
+[node name="Model" parent="Fence/Piece78" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece79" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 19.75, 0, -29)
+
+[node name="Model" parent="Fence/Piece79" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece80" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 19.75, 0, 29)
+
+[node name="Model" parent="Fence/Piece80" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece81" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, 22.25)
+
+[node name="Model" parent="Fence/Piece81" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece82" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, 22.25)
+
+[node name="Model" parent="Fence/Piece82" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece83" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 22.25, 0, -29)
+
+[node name="Model" parent="Fence/Piece83" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece84" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 22.25, 0, 29)
+
+[node name="Model" parent="Fence/Piece84" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece85" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, 24.75)
+
+[node name="Model" parent="Fence/Piece85" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece86" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, 24.75)
+
+[node name="Model" parent="Fence/Piece86" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece87" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 24.75, 0, -29)
+
+[node name="Model" parent="Fence/Piece87" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece88" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 24.75, 0, 29)
+
+[node name="Model" parent="Fence/Piece88" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece89" type="Node3D" parent="Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29, 0, 27.25)
+
+[node name="Model" parent="Fence/Piece89" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece90" type="Node3D" parent="Fence"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, -29, 0, 27.25)
+
+[node name="Model" parent="Fence/Piece90" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece91" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, 27.25, 0, -29)
+
+[node name="Model" parent="Fence/Piece91" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Piece92" type="Node3D" parent="Fence"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 27.25, 0, 29)
+
+[node name="Model" parent="Fence/Piece92" instance=ExtResource("1_fence")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.15, 0, 0)
+
+[node name="Road" type="Node3D" parent="."]
+
+[node name="Path" type="MeshInstance3D" parent="Road"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.02, 33)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_5")
+
+[node name="Yard" type="MeshInstance3D" parent="Road"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.025, -7.2)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_6")
+
+[node name="Lanterns" type="Node3D" parent="."]
+
+[node name="Lantern" type="StaticBody3D" parent="Lanterns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.3, 0, -4)
+
+[node name="Model" parent="Lanterns/Lantern" instance=ExtResource("4_lantern")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, -0, 0, 1.3, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Lanterns/Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_7")
+
+[node name="Lantern2" type="StaticBody3D" parent="Lanterns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.3, 0, -4)
+
+[node name="Model" parent="Lanterns/Lantern2" instance=ExtResource("4_lantern")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, -0, 0, 1.3, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Lanterns/Lantern2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_7")
+
+[node name="Lantern3" type="StaticBody3D" parent="Lanterns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.3, 0, 6)
+
+[node name="Model" parent="Lanterns/Lantern3" instance=ExtResource("4_lantern")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, -0, 0, 1.3, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Lanterns/Lantern3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_7")
+
+[node name="Lantern4" type="StaticBody3D" parent="Lanterns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.3, 0, 6)
+
+[node name="Model" parent="Lanterns/Lantern4" instance=ExtResource("4_lantern")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, -0, 0, 1.3, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Lanterns/Lantern4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_7")
+
+[node name="Lantern5" type="StaticBody3D" parent="Lanterns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.3, 0, 16)
+
+[node name="Model" parent="Lanterns/Lantern5" instance=ExtResource("4_lantern")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, -0, 0, 1.3, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Lanterns/Lantern5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_7")
+
+[node name="Lantern6" type="StaticBody3D" parent="Lanterns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.3, 0, 16)
+
+[node name="Model" parent="Lanterns/Lantern6" instance=ExtResource("4_lantern")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, -0, 0, 1.3, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Lanterns/Lantern6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_7")
+
+[node name="Lantern7" type="StaticBody3D" parent="Lanterns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.3, 0, 26)
+
+[node name="Model" parent="Lanterns/Lantern7" instance=ExtResource("4_lantern")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, -0, 0, 1.3, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Lanterns/Lantern7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_7")
+
+[node name="Lantern8" type="StaticBody3D" parent="Lanterns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.3, 0, 26)
+
+[node name="Model" parent="Lanterns/Lantern8" instance=ExtResource("4_lantern")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, -0, 0, 1.3, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Lanterns/Lantern8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_7")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Fountain" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.5, 0, -3.5)
+
+[node name="Model" parent="Props/Fountain" instance=ExtResource("5_fountain_round_detail")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, -0, 0, 2, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Fountain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CylinderShape3D_8")
+
+[node name="Cart" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0.8776, 0, 0.4794, 0, 1, 0, -0.4794, 0, 0.8776, -5.6, 0, -9.2)
+
+[node name="Model" parent="Props/Cart" instance=ExtResource("6_cart")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Cart"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_9")
+
+[node name="Stall" type="StaticBody3D" parent="Props"]
+transform = Transform3D(6.123e-17, 0, 1, 0, 1, 0, -1, 0, 6.123e-17, -7, 0, 0.5)
+
+[node name="Model" parent="Props/Stall" instance=ExtResource("7_stall_red")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Stall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_10")
+
+[node name="Bench" parent="Props" instance=ExtResource("8_stall_bench")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -4.6, 0, 0.5)
+
+[node name="Stool" parent="Props" instance=ExtResource("9_stall_stool")]
+transform = Transform3D(2.388, 0, 0.7388, 0, 2.5, 0, -0.7388, 0, 2.388, -4.4, 0, 2)
+
+[node name="Wheel" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0.3624, 0, 0.932, 0, 1, 0, -0.932, 0, 0.3624, -6.9, 0, -11.2)
+
+[node name="Model" parent="Props/Wheel" instance=ExtResource("10_wheel")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_11")
+
+[node name="HedgeLeft" parent="Props" instance=ExtResource("11_hedge_large")]
+transform = Transform3D(-2.5, 0, 3.062e-16, 0, 2.5, 0, -3.062e-16, 0, -2.5, -4.3, 0, -12)
+
+[node name="HedgeRight" parent="Props" instance=ExtResource("11_hedge_large")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, 4.3, 0, -12)
+
+[node name="BannerLeft" parent="Props" instance=ExtResource("12_banner_red")]
+transform = Transform3D(1.531e-16, 0, -2.5, 0, 2.5, 0, 2.5, 0, 1.531e-16, -1.4, 0, 28.6)
+
+[node name="BannerRight" parent="Props" instance=ExtResource("12_banner_red")]
+transform = Transform3D(1.531e-16, 0, -2.5, 0, 2.5, 0, 2.5, 0, 1.531e-16, 1.4, 0, 28.6)
+
+[node name="TrainingDummy" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0.8253, 0, -0.5646, 0, 1, 0, 0.5646, 0, 0.8253, 4.5, 0, 1.5)
+
+[node name="Model" parent="Props/TrainingDummy" instance=ExtResource("13_target")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/TrainingDummy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CylinderShape3D_12")
+
+[node name="Tent" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0.7648, 0, 0.6442, 0, 1, 0, -0.6442, 0, 0.7648, -22, 0, 22)
+
+[node name="Model" parent="Props/Tent" instance=ExtResource("14_tent")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, -0, 0, 3, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Tent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_13")
+
+[node name="Flag" parent="Props" instance=ExtResource("15_flag")]
+transform = Transform3D(2.94, 0, 0.596, 0, 3, 0, -0.596, 0, 2.94, -19.5, 0, 24.5)
+
+[node name="Campfire" parent="Props" instance=ExtResource("16_stones")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, -0, 0, 1.6, -19, 0, 20.5)
+
+[node name="Rocks" type="Node3D" parent="."]
+
+[node name="Rock" type="StaticBody3D" parent="Rocks"]
+transform = Transform3D(0.9211, 0, 0.3894, 0, 1, 0, -0.3894, 0, 0.9211, 9, 0, 21)
+
+[node name="Model" parent="Rocks/Rock" instance=ExtResource("17_rock_large")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, -0, 0, 2, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Rocks/Rock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 0)
+shape = SubResource("CylinderShape3D_14")
+
+[node name="Rock2" type="StaticBody3D" parent="Rocks"]
+transform = Transform3D(0.4536, 0, 0.8912, 0, 1, 0, -0.8912, 0, 0.4536, -9, 0, 20)
+
+[node name="Model" parent="Rocks/Rock2" instance=ExtResource("18_rock_wide")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, -0, 0, 1.8, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Rocks/Rock2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.8, 0)
+shape = SubResource("CylinderShape3D_15")
+
+[node name="Rock3" type="StaticBody3D" parent="Rocks"]
+transform = Transform3D(-0.4161, 0, 0.9093, 0, 1, 0, -0.9093, 0, -0.4161, 23, 0, 3)
+
+[node name="Model" parent="Rocks/Rock3" instance=ExtResource("17_rock_large")]
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, -0, 0, 2.4, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Rocks/Rock3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.4, 0)
+shape = SubResource("CylinderShape3D_16")
+
+[node name="Rock4" type="StaticBody3D" parent="Rocks"]
+transform = Transform3D(0.9553, 0, 0.2955, 0, 1, 0, -0.2955, 0, 0.9553, -24, 0, -3)
+
+[node name="Model" parent="Rocks/Rock4" instance=ExtResource("19_rock_small")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, -0, 0, 2.2, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Rocks/Rock4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.2, 0)
+shape = SubResource("CylinderShape3D_17")
+
+[node name="Rock5" type="StaticBody3D" parent="Rocks"]
+transform = Transform3D(0.6216, 0, 0.7833, 0, 1, 0, -0.7833, 0, 0.6216, 24, 0, 24)
+
+[node name="Model" parent="Rocks/Rock5" instance=ExtResource("18_rock_wide")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, -0, 0, 2.2, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Rocks/Rock5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.2, 0)
+shape = SubResource("CylinderShape3D_17")
+
+[node name="Rock6" type="StaticBody3D" parent="Rocks"]
+transform = Transform3D(-0.8569, 0, 0.5155, 0, 1, 0, -0.5155, 0, -0.8569, -3, 0, -24)
+
+[node name="Model" parent="Rocks/Rock6" instance=ExtResource("17_rock_large")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, -0, 0, 2, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Rocks/Rock6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 0)
+shape = SubResource("CylinderShape3D_14")
+
+[node name="Rock7" type="StaticBody3D" parent="Rocks"]
+transform = Transform3D(-0.1288, 0, 0.9917, 0, 1, 0, -0.9917, 0, -0.1288, 8, 0, -24)
+
+[node name="Model" parent="Rocks/Rock7" instance=ExtResource("19_rock_small")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, -0, 0, 1.6, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Rocks/Rock7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.6, 0)
+shape = SubResource("CylinderShape3D_18")
+
+[node name="Rock8" type="StaticBody3D" parent="Rocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -25, 0, 10)
+
+[node name="Model" parent="Rocks/Rock8" instance=ExtResource("19_rock_small")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, -0, 0, 1.8, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Rocks/Rock8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.8, 0)
+shape = SubResource("CylinderShape3D_15")
+
+[node name="Rock9" type="StaticBody3D" parent="Rocks"]
+transform = Transform3D(0.2675, 0, 0.9636, 0, 1, 0, -0.9636, 0, 0.2675, 25, 0, -24)
+
+[node name="Model" parent="Rocks/Rock9" instance=ExtResource("17_rock_large")]
+transform = Transform3D(2.6, 0, 0, 0, 2.6, 0, -0, 0, 2.6, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Rocks/Rock9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.6, 0)
+shape = SubResource("CylinderShape3D_19")
+
+[node name="GroundDetail" type="Node3D" parent="."]
+
+[node name="Dirt" parent="GroundDetail" instance=ExtResource("20_patch_dirt")]
+transform = Transform3D(-1.203, 0, -1.669, 0, 2.058, 0, 1.669, 0, -1.203, 12.78, 0.01, 12.44)
+
+[node name="Dirt2" parent="GroundDetail" instance=ExtResource("20_patch_dirt")]
+transform = Transform3D(2.248, 0, 0.8571, 0, 2.406, 0, -0.8571, 0, 2.248, 11.03, 0.01, 9.319)
+
+[node name="Dirt3" parent="GroundDetail" instance=ExtResource("20_patch_dirt")]
+transform = Transform3D(1.876, 0, 0.8803, 0, 2.073, 0, -0.8803, 0, 1.876, -9.937, 0.01, 8.735)
+
+[node name="Dirt4" parent="GroundDetail" instance=ExtResource("20_patch_dirt")]
+transform = Transform3D(1.553, 0, 1.528, 0, 2.179, 0, -1.528, 0, 1.553, -16.33, 0.01, 9.708)
+
+[node name="Dirt5" parent="GroundDetail" instance=ExtResource("20_patch_dirt")]
+transform = Transform3D(-2.053, 0, -1.075, 0, 2.317, 0, 1.075, 0, -2.053, -18.73, 0.01, -16.82)
+
+[node name="Dirt6" parent="GroundDetail" instance=ExtResource("20_patch_dirt")]
+transform = Transform3D(1.401, 0, -1.737, 0, 2.232, 0, 1.737, 0, 1.401, -13.46, 0.01, -14.38)
+
+[node name="Dirt7" parent="GroundDetail" instance=ExtResource("20_patch_dirt")]
+transform = Transform3D(-0.9506, 0, 2.477, 0, 2.653, 0, -2.477, 0, -0.9506, 18.65, 0.01, -9.893)
+
+[node name="Dirt8" parent="GroundDetail" instance=ExtResource("20_patch_dirt")]
+transform = Transform3D(-1.48, 0, -1.758, 0, 2.298, 0, 1.758, 0, -1.48, 18.42, 0.01, -8.942)
+
+[node name="Grass" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-1.54, 0, -1.423, 0, 2.096, 0, 1.423, 0, -1.54, 2.578, 0, -23.61)
+
+[node name="Grass2" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-1.899, 0, -0.9545, 0, 2.125, 0, 0.9545, 0, -1.899, -17.29, 0, 15.11)
+
+[node name="Plant" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-1.298, 0, -1.056, 0, 1.673, 0, 1.056, 0, -1.298, 20.26, 0, 12.39)
+
+[node name="Plant2" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(1.208, 0, 1.705, 0, 2.089, 0, -1.705, 0, 1.208, 0.6444, 0, -18.09)
+
+[node name="Plant3" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-2.221, 0, -1.092, 0, 2.475, 0, 1.092, 0, -2.221, -24.88, 0, 9.084)
+
+[node name="Plant4" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-2.396, 0, 0.05387, 0, 2.397, 0, -0.05387, 0, -2.396, -10.06, 0, 10.55)
+
+[node name="Plant5" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-2.234, 0, 0.3702, 0, 2.264, 0, -0.3702, 0, -2.234, -23.29, 0, -21.95)
+
+[node name="Plant6" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(2.419, 0, -0.1127, 0, 2.422, 0, 0.1127, 0, 2.419, -23.72, 0, 10.88)
+
+[node name="Plant7" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(2.041, 0, 0.2912, 0, 2.062, 0, -0.2912, 0, 2.041, -11.63, 0, -6.167)
+
+[node name="Grass3" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(0.3758, 0, 1.85, 0, 1.887, 0, -1.85, 0, 0.3758, -17.93, 0, -20.68)
+
+[node name="Plant8" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(1.792, 0, 0.9933, 0, 2.049, 0, -0.9933, 0, 1.792, 12.87, 0, -5.514)
+
+[node name="Plant9" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-0.7054, 0, -2.488, 0, 2.586, 0, 2.488, 0, -0.7054, 17.24, 0, 19.66)
+
+[node name="Grass4" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(1.036, 0, 1.443, 0, 1.776, 0, -1.443, 0, 1.036, 9.867, 0, -6.456)
+
+[node name="Plant10" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-2.159, 0, -0.4728, 0, 2.21, 0, 0.4728, 0, -2.159, -12.81, 0, -26.78)
+
+[node name="Plant11" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(2.143, 0, -0.7003, 0, 2.255, 0, 0.7003, 0, 2.143, -9.795, 0, -20.22)
+
+[node name="Plant12" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-1.558, 0, 1.253, 0, 1.999, 0, -1.253, 0, -1.558, 12.95, 0, -2.341)
+
+[node name="Grass5" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(0.9437, 0, 2.406, 0, 2.585, 0, -2.406, 0, 0.9437, -21.41, 0, 7.252)
+
+[node name="Plant13" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(1.514, 0, 0.5188, 0, 1.6, 0, -0.5188, 0, 1.514, -3.206, 0, -21.06)
+
+[node name="Plant14" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-1.264, 0, -1.092, 0, 1.67, 0, 1.092, 0, -1.264, -18.83, 0, -21.52)
+
+[node name="Plant15" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(2.115, 0, -0.6146, 0, 2.202, 0, 0.6146, 0, 2.115, -15.77, 0, -6.684)
+
+[node name="Plant16" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(2.064, 0, -0.09603, 0, 2.066, 0, 0.09603, 0, 2.064, -1.396, 0, -20.77)
+
+[node name="Grass6" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-0.01038, 0, -2.34, 0, 2.34, 0, 2.34, 0, -0.01038, -0.8729, 0, -22.36)
+
+[node name="Plant17" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-1.477, 0, 1.75, 0, 2.29, 0, -1.75, 0, -1.477, 0.8821, 0, -15.92)
+
+[node name="Plant18" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(2.44, 0, -0.3393, 0, 2.463, 0, 0.3393, 0, 2.44, 22.36, 0, 13.94)
+
+[node name="Grass7" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-2.33, 0, -0.4798, 0, 2.379, 0, 0.4798, 0, -2.33, -7.198, 0, -17.98)
+
+[node name="Grass8" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(0.8288, 0, -2.272, 0, 2.418, 0, 2.272, 0, 0.8288, 16.82, 0, 26.19)
+
+[node name="Plant19" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-1.766, 0, 0.3139, 0, 1.794, 0, -0.3139, 0, -1.766, -25.44, 0, -25.49)
+
+[node name="Plant20" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(1.885, 0, -0.5538, 0, 1.965, 0, 0.5538, 0, 1.885, 16.66, 0, 12.05)
+
+[node name="Plant21" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(2.2, 0, -0.2115, 0, 2.21, 0, 0.2115, 0, 2.2, -16.38, 0, -15.96)
+
+[node name="Plant22" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(0.513, 0, -1.605, 0, 1.685, 0, 1.605, 0, 0.513, -26.9, 0, 22.1)
+
+[node name="Grass9" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-1.761, 0, 0.2474, 0, 1.779, 0, -0.2474, 0, -1.761, 8.672, 0, 22.13)
+
+[node name="Plant23" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-2.28, 0, 0.5409, 0, 2.343, 0, -0.5409, 0, -2.28, 16.24, 0, 25.47)
+
+[node name="Grass10" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(2.158, 0, 0.3771, 0, 2.191, 0, -0.3771, 0, 2.158, -22.41, 0, -18.42)
+
+[node name="Plant24" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-1.077, 0, -1.626, 0, 1.95, 0, 1.626, 0, -1.077, 6.025, 0, 5.177)
+
+[node name="Grass11" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(0.7043, 0, -2.217, 0, 2.326, 0, 2.217, 0, 0.7043, 2.628, 0, -19.93)
+
+[node name="Grass12" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-2.26, 0, 1.002, 0, 2.472, 0, -1.002, 0, -2.26, -21.45, 0, 13.47)
+
+[node name="Plant25" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(0.4883, 0, 2.044, 0, 2.101, 0, -2.044, 0, 0.4883, 17.61, 0, -15.6)
+
+[node name="Plant26" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-1.267, 0, -2.056, 0, 2.415, 0, 2.056, 0, -1.267, -23.71, 0, 12.96)
+
+[node name="Grass13" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-1.601, 0, -0.2355, 0, 1.619, 0, 0.2355, 0, -1.601, 20.42, 0, -19.94)
+
+[node name="Grass14" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(0.2807, 0, -1.727, 0, 1.75, 0, 1.727, 0, 0.2807, -3.233, 0, -17.11)
+
+[node name="Grass15" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-1.807, 0, -0.666, 0, 1.926, 0, 0.666, 0, -1.807, -19.36, 0, 6.431)
+
+[node name="Plant27" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(1.678, 0, 0.6257, 0, 1.791, 0, -0.6257, 0, 1.678, 15.35, 0, -21.27)
+
+[node name="Plant28" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-2.186, 0, -0.8887, 0, 2.36, 0, 0.8887, 0, -2.186, -24.72, 0, -21.72)
+
+[node name="Plant29" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(2.174, 0, -0.3743, 0, 2.206, 0, 0.3743, 0, 2.174, 22.27, 0, -3.065)
+
+[node name="Plant30" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-2.033, 0, -0.428, 0, 2.078, 0, 0.428, 0, -2.033, -16.23, 0, -12.03)
+
+[node name="Plant31" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(2.202, 0, -1.169, 0, 2.493, 0, 1.169, 0, 2.202, 23.84, 0, 10.76)
+
+[node name="Plant32" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(1.475, 0, 1.412, 0, 2.042, 0, -1.412, 0, 1.475, -16.06, 0, -2.833)
+
+[node name="Grass16" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(0.4432, 0, 1.85, 0, 1.903, 0, -1.85, 0, 0.4432, -23.08, 0, -14.01)
+
+[node name="Plant33" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(1.547, 0, 1.942, 0, 2.483, 0, -1.942, 0, 1.547, -20.39, 0, 14.95)
+
+[node name="Grass17" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-1.674, 0, 1.247, 0, 2.087, 0, -1.247, 0, -1.674, 25.25, 0, -15.14)
+
+[node name="Grass18" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-0.7086, 0, -2.495, 0, 2.594, 0, 2.495, 0, -0.7086, 26.45, 0, 17.95)
+
+[node name="Plant34" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-0.9671, 0, 2.111, 0, 2.322, 0, -2.111, 0, -0.9671, -5.194, 0, -4.251)
+
+[node name="Plant35" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-0.58, 0, -1.898, 0, 1.984, 0, 1.898, 0, -0.58, -25.95, 0, 2.919)
+
+[node name="Grass19" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(1.677, 0, -0.3068, 0, 1.705, 0, 0.3068, 0, 1.677, 24.88, 0, -20.91)
+
+[node name="Grass20" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-0.2201, 0, 1.715, 0, 1.73, 0, -1.715, 0, -0.2201, -12.66, 0, -24.86)
+
+[node name="Plant36" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(-1.773, 0, 1.193, 0, 2.137, 0, -1.193, 0, -1.773, -4.198, 0, 22.22)
+
+[node name="Grass21" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-0.1904, 0, 1.606, 0, 1.617, 0, -1.606, 0, -0.1904, 16.18, 0, -17.1)
+
+[node name="Plant37" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(1.028, 0, -1.312, 0, 1.667, 0, 1.312, 0, 1.028, -22.22, 0, -12.93)
+
+[node name="Plant38" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(2.016, 0, -0.07856, 0, 2.018, 0, 0.07856, 0, 2.016, 19.59, 0, -2.496)
+
+[node name="Grass22" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-1.813, 0, -0.3064, 0, 1.838, 0, 0.3064, 0, -1.813, 22.43, 0, 6.572)
+
+[node name="Grass23" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(1.063, 0, 2.298, 0, 2.532, 0, -2.298, 0, 1.063, -21.09, 0, -18.28)
+
+[node name="Grass24" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-0.5199, 0, 2.035, 0, 2.1, 0, -2.035, 0, -0.5199, 6.948, 0, 1.679)
+
+[node name="Grass25" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(1.636, 0, -0.06175, 0, 1.637, 0, 0.06175, 0, 1.636, -17.39, 0, -8.262)
+
+[node name="Grass26" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-1.839, 0, -0.1618, 0, 1.846, 0, 0.1618, 0, -1.839, -26, 0, 0.3053)
+
+[node name="Plant39" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(1.006, 0, -1.721, 0, 1.993, 0, 1.721, 0, 1.006, 8.106, 0, 8.452)
+
+[node name="Grass27" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-1.607, 0, 1.1, 0, 1.948, 0, -1.1, 0, -1.607, 26.05, 0, -8.494)
+
+[node name="Grass28" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-1.752, 0, -1.755, 0, 2.48, 0, 1.755, 0, -1.752, -24.06, 0, -19.99)
+
+[node name="Plant40" parent="GroundDetail" instance=ExtResource("22_plant")]
+transform = Transform3D(1.555, 0, -1.654, 0, 2.271, 0, 1.654, 0, 1.555, -3.74, 0, -24.01)
+
+[node name="Grass29" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(-0.19, 0, 1.592, 0, 1.604, 0, -1.592, 0, -0.19, -11.17, 0, -2.19)
+
+[node name="Grass30" parent="GroundDetail" instance=ExtResource("21_patch_grass")]
+transform = Transform3D(1.864, 0, -0.4145, 0, 1.91, 0, 0.4145, 0, 1.864, 26.19, 0, -9.529)

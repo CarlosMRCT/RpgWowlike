@@ -96,6 +96,12 @@ public partial class Enemy : CharacterBody3D
             return;
         }
 
+        if (_animator.IsSpawning)
+        {
+            // Still climbing out of the ground: no moving or fighting yet.
+            return;
+        }
+
         PlayerCombat? player = PlayerCombat.Find(GetTree());
         Node3D? playerBody = player != null && player.IsAlive ? player.Body : null;
         AggroDecision decision = _aggro.Update(GlobalPosition.ToNumerics(), playerBody?.GlobalPosition.ToNumerics());
@@ -161,7 +167,13 @@ public partial class Enemy : CharacterBody3D
         }
 
         _aggro.OnAttacked();
-        return Health.TakeDamage(amount);
+        int applied = Health.TakeDamage(amount);
+        if (IsAlive)
+        {
+            _animator.PlayHit();
+        }
+
+        return applied;
     }
 
     /// <summary>Shows or hides the red ring under the enemy's feet.</summary>
@@ -227,7 +239,7 @@ public partial class Enemy : CharacterBody3D
         _aggro.Reset();
         _wander = NewWanderBrain();
         _nameplate.Visible = true;
-        _animator.Revive();
+        _animator.PlaySpawn();
         _collisionShape.SetDeferred(CollisionShape3D.PropertyName.Disabled, false);
         Visible = true;
     }

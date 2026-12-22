@@ -46,6 +46,13 @@ public partial class AbilityDefinition : Resource
     /// <summary>Number used by the effect (bonus damage, charge speed, heal percent).</summary>
     [Export] public float EffectValue { get; set; }
 
+    /// <summary>
+    /// Animation of the player's model ("library/name") when the ability lands: on use for most
+    /// abilities, on the empowered swing for "next attack" abilities and on arrival for a charge.
+    /// Empty: no animation.
+    /// </summary>
+    [Export] public string Animation { get; set; } = "";
+
     public AbilitySpec ToSpec() => new()
     {
         Id = Id,

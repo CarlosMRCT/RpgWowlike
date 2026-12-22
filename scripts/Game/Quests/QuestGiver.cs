@@ -1,5 +1,6 @@
 using Godot;
 using RpgWowlike.Core.Quests;
+using RpgWowlike.Game.Animation;
 using RpgWowlike.Game.Data;
 using RpgWowlike.Game.Interaction;
 using RpgWowlike.Game.UI;
@@ -26,7 +27,14 @@ public partial class QuestGiver : StaticBody3D, IInteractable
 
     public string InteractPrompt => $"Falar com {DisplayName}";
 
+    /// <summary>Played when the player talks to the NPC ("library/name"). Empty: none.</summary>
+    [Export] public string GreetAnimation { get; set; } = "Simulation/Waving";
+
+    /// <summary>Played when the quest is turned in.</summary>
+    [Export] public string ThanksAnimation { get; set; } = "Simulation/Cheering";
+
     private Label3D _marker = null!;
+    private CharacterAnimator? _animator;
     private float _markerBaseY;
     private float _time;
 
@@ -36,6 +44,7 @@ public partial class QuestGiver : StaticBody3D, IInteractable
         GetNode<Label3D>("Nameplate").Text = DisplayName;
         _marker = GetNode<Label3D>("QuestMarker");
         _markerBaseY = _marker.Position.Y;
+        _animator = GetNodeOrNull<CharacterAnimator>("AnimationTree");
 
         Quest = QuestDefinition.ToQuest();
         Quest.StateChanged += _ => UpdateMarker();
@@ -60,6 +69,7 @@ public partial class QuestGiver : StaticBody3D, IInteractable
         QuestDefinition data = QuestDefinition;
         QuestDialog dialog = player.Dialog;
         string title = $"{DisplayName}: {Quest.Title}";
+        _animator?.PlayAction(GreetAnimation);
 
         switch (Quest.State)
         {
@@ -104,6 +114,7 @@ public partial class QuestGiver : StaticBody3D, IInteractable
         }
 
         // No reward yet: just the NPC's thanks.
+        _animator?.PlayAction(ThanksAnimation);
         player.Dialog.Open(
             $"{DisplayName}: {Quest.Title} (concluída)",
             QuestDefinition.CompletionText,

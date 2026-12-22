@@ -21,6 +21,9 @@ public partial class PlayerController : CharacterBody3D
 
     public bool IsCharging => _chargeTarget != null;
 
+    /// <summary>Fired when a charge reaches its target (not when it is cut short).</summary>
+    public event System.Action? ChargeArrived;
+
     public bool IsDead { get; private set; }
 
     private ThirdPersonCamera _camera = null!;
@@ -123,9 +126,10 @@ public partial class PlayerController : CharacterBody3D
 
         Vector3 toTarget = target.GlobalPosition - GlobalPosition;
         toTarget.Y = 0f;
-        if (toTarget.Length() <= _chargeStopDistance)
+        if (toTarget.Length() <= _chargeStopDistance + 0.01f)
         {
             StopCharge();
+            ChargeArrived?.Invoke();
             return;
         }
 

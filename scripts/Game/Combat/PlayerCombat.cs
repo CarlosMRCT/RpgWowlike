@@ -41,7 +41,7 @@ public partial class PlayerCombat : Node
 
     [Export(PropertyHint.Range, "0,30,0.1")] public float DeathScreenSeconds { get; set; } = 3f;
 
-    /// <summary>Plays the swing and death animations of the player's model.</summary>
+    /// <summary>Plays the swing, ability, hit and death animations of the player's model.</summary>
     [Export] public CharacterAnimator? Animator { get; set; }
 
     public Health Health { get; private set; } = null!;
@@ -65,6 +65,10 @@ public partial class PlayerCombat : Node
     private PlayerController _controller = null!;
     private DeathCycle _death = null!;
 
+    // Animations waiting for their moment: the empowered swing and the end of a charge.
+    private string _empoweredSwingAnimation = "";
+    private string _chargeArrivalAnimation = "";
+
     /// <summary>The player in the scene tree, or null if there is none.</summary>
     public static PlayerCombat? Find(SceneTree tree) => tree.GetFirstNodeInGroup(Group) as PlayerCombat;
 
@@ -72,6 +76,7 @@ public partial class PlayerCombat : Node
     {
         AddToGroup(Group);
         _controller = GetParent<PlayerController>();
+        _controller.ChargeArrived += OnChargeArrived;
 
         Health = new Health(Class.MaxHealth);
         Resource = new ResourcePool(Class.ToResourceRules());
@@ -125,7 +130,11 @@ public partial class PlayerCombat : Node
 
         if (AutoAttack.Tick(dt, inMeleeRange) is { } swing && target != null)
         {
-            Animator?.PlayAttack();
+            if (!swing.IsEmpowered || Animator?.PlayAction(_empoweredSwingAnimation) != true)
+            {
+                Animator?.PlayAttack();
+            }
+
             DealDamage(target, swing);
         }
     }
@@ -170,6 +179,7 @@ public partial class PlayerCombat : Node
 
         Resource.OnDamageTaken(applied);
         CombatState.MarkHostileAction();
+        Animator?.PlayHit();
         FloatingText.Spawn(_controller, applied.ToString(), new Color(1f, 0.25f, 0.2f), 0.8f);
     }
 
@@ -179,14 +189,17 @@ public partial class PlayerCombat : Node
         {
             case AbilityEffect.NextAttackBonusDamage:
                 AutoAttack.QueueBonus(Mathf.RoundToInt(ability.EffectValue));
+                _empoweredSwingAnimation = ability.Animation;
                 break;
 
             case AbilityEffect.ChargeToTarget when Targeting.Current != null:
+                _chargeArrivalAnimation = ability.Animation;
                 // Stop a bit inside melee range so the first swing lands right away.
                 _controller.StartCharge(Targeting.Current, ability.EffectValue, Class.MeleeRange * 0.6f);
                 break;
 
             case AbilityEffect.HealPercentOfMaxHealth:
+                Animator?.PlayAction(ability.Animation);
                 int healed = Health.Heal(Mathf.CeilToInt(Health.Max * ability.EffectValue / 100f));
                 FloatingText.Spawn(_controller, $"+{healed}", new Color(0.3f, 1f, 0.3f));
                 break;
@@ -231,6 +244,11 @@ public partial class PlayerCombat : Node
         // Heroic Strike hits show bigger and in yellow.
         Color color = swing.IsEmpowered ? new Color(1f, 0.85f, 0.2f) : Colors.White;
         FloatingText.Spawn(target, swing.Damage.ToString(), color, swing.IsEmpowered ? 1.5f : 1f);
+    }
+
+    private void OnChargeArrived()
+    {
+        Animator?.PlayAction(_chargeArrivalAnimation);
     }
 
     private void OnDied()
