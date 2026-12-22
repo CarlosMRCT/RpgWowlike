@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/Game/Data/AbilityDefinition.cs" id="1_ability"]
+
+[resource]
+script = ExtResource("1_ability")
+Id = "mortal_strike"
+DisplayName = "Golpe Mortal"
+Description = "Um golpe brutal que causa 35 de dano ao alvo na hora."
+IconColor = Color(0.65, 0.12, 0.12, 1)
+IconText = "GM"
+RequiredLevel = 2
+ResourceCost = 25
+CooldownSeconds = 6.0
+RequiresTarget = true
+MaxRange = 3.0
+Effect = 4
+EffectValue = 35.0
+Animation = "CombatMelee/Melee_1H_Attack_Stab"

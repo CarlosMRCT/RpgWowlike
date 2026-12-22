@@ -4,6 +4,7 @@ using Godot;
 using RpgWowlike.Core.Abilities;
 using RpgWowlike.Core.Combat;
 using RpgWowlike.Core.Life;
+using RpgWowlike.Core.Progression;
 using RpgWowlike.Game.Animation;
 using RpgWowlike.Game.Data;
 using RpgWowlike.Game.Enemies;
@@ -18,6 +19,8 @@ namespace RpgWowlike.Game.Combat;
 /// game situation (target, distance, time), applies ability effects and talks to the HUD.
 /// On death it shows the death screen and, after <see cref="DeathScreenSeconds"/>, brings the
 /// player back at <see cref="RespawnPoint"/> with full health and the resource reset.
+/// Kills and quests give experience; each level raises max health and auto attack damage and
+/// can unlock abilities (see AbilityDefinition.RequiredLevel).
 /// </summary>
 public partial class PlayerCombat : Node
 {
@@ -33,6 +36,9 @@ public partial class PlayerCombat : Node
     [Export] public ActionBar? ActionBar { get; set; }
 
     [Export] public ErrorMessage? ErrorMessage { get; set; }
+
+    /// <summary>Yellow text in the middle of the screen, used for "Nível 2!" and new abilities.</summary>
+    [Export] public ErrorMessage? Announcer { get; set; }
 
     [Export] public DeathScreen? DeathScreen { get; set; }
 
@@ -53,6 +59,8 @@ public partial class PlayerCombat : Node
     public AbilityBook Abilities { get; private set; } = null!;
 
     public AutoAttack AutoAttack { get; private set; } = null!;
+
+    public Experience Experience { get; private set; } = null!;
 
     public bool IsAlive => !Health.IsDead;
 
@@ -84,6 +92,8 @@ public partial class PlayerCombat : Node
         Abilities = new AbilityBook(Class.Abilities.Select(a => a.ToSpec()), Class.GlobalCooldownSeconds);
         AutoAttack = new AutoAttack(Class.MinDamage, Class.MaxDamage, Class.SwingSeconds, new Random());
         Health.Died += OnDied;
+        Experience = new Experience(Class.ToLevelCurve());
+        Experience.LeveledUp += OnLeveledUp;
 
         // The player's body never lies around: the death screen covers the whole wait.
         _death = new DeathCycle(DeathScreenSeconds, DeathScreenSeconds);
@@ -102,7 +112,8 @@ public partial class PlayerCombat : Node
 
         for (int i = 0; i < Class.Abilities.Count; i++)
         {
-            if (@event.IsActionPressed(ActionBar.ActionName(i)))
+            string action = ActionBar.ActionName(i);
+            if (InputMap.HasAction(action) && @event.IsActionPressed(action))
             {
                 TryUseAbility(i);
                 GetViewport().SetInputAsHandled();
@@ -135,7 +146,9 @@ public partial class PlayerCombat : Node
                 Animator?.PlayAttack();
             }
 
-            DealDamage(target, swing);
+            // Heroic Strike hits show bigger and in yellow.
+            Color color = swing.IsEmpowered ? new Color(1f, 0.85f, 0.2f) : Colors.White;
+            DamageEnemy(target, swing.Damage, color, swing.IsEmpowered ? 1.5f : 1f);
         }
     }
 
@@ -154,7 +167,7 @@ public partial class PlayerCombat : Node
 
         Resource.TrySpend(ability.ResourceCost);
         Resource.Gain(ability.ResourceGain);
-        if (ability.RequiresTarget)
+        if (ability.RequiresTarget || ability.Effect == AbilityEffect.AreaDamage)
         {
             CombatState.MarkHostileAction();
         }
@@ -203,6 +216,24 @@ public partial class PlayerCombat : Node
                 int healed = Health.Heal(Mathf.CeilToInt(Health.Max * ability.EffectValue / 100f));
                 FloatingText.Spawn(_controller, $"+{healed}", new Color(0.3f, 1f, 0.3f));
                 break;
+
+            case AbilityEffect.DirectDamage when Targeting.Current is { IsAlive: true } target:
+                Animator?.PlayAction(ability.Animation);
+                DamageEnemy(target, Mathf.RoundToInt(ability.EffectValue), new Color(1f, 0.85f, 0.2f), 1.4f);
+                break;
+
+            case AbilityEffect.AreaDamage:
+                Animator?.PlayAction(ability.Animation);
+                int damage = Mathf.RoundToInt(ability.EffectValue);
+                foreach (Enemy enemy in GetTree().GetNodesInGroup(Enemy.Group).OfType<Enemy>().ToList())
+                {
+                    if (enemy.IsAlive && DistanceTo(enemy) <= ability.MaxRange)
+                    {
+                        DamageEnemy(enemy, damage, new Color(0.6f, 0.8f, 1f), 1.2f);
+                    }
+                }
+
+                break;
         }
     }
 
@@ -222,12 +253,14 @@ public partial class PlayerCombat : Node
             hasTarget,
             hasTarget ? DistanceTo(target!) : 0f,
             Resource.Points,
-            alreadyActive);
+            alreadyActive,
+            Experience.Level);
     }
 
-    private void DealDamage(Enemy target, Swing swing)
+    /// <summary>Every hit the player lands goes through here: fury, floating number, kill and experience.</summary>
+    private void DamageEnemy(Enemy target, int damage, Color color, float scale)
     {
-        int applied = target.TakeDamage(swing.Damage);
+        int applied = target.TakeDamage(damage);
         CombatState.MarkHostileAction();
         if (applied == 0)
         {
@@ -236,14 +269,49 @@ public partial class PlayerCombat : Node
         }
 
         Resource.OnDamageDealt(applied);
+        FloatingText.Spawn(target, damage.ToString(), color, scale);
         if (!target.IsAlive)
         {
             KilledEnemy?.Invoke(target);
+            GainExperience(target.Definition.ExperienceReward);
+        }
+    }
+
+    /// <summary>Adds experience (kills, quests) and shows "+20 XP" above the player.</summary>
+    public void GainExperience(int amount)
+    {
+        if (amount <= 0 || Experience.IsMaxLevel)
+        {
+            return;
         }
 
-        // Heroic Strike hits show bigger and in yellow.
-        Color color = swing.IsEmpowered ? new Color(1f, 0.85f, 0.2f) : Colors.White;
-        FloatingText.Spawn(target, swing.Damage.ToString(), color, swing.IsEmpowered ? 1.5f : 1f);
+        FloatingText.Spawn(_controller, $"+{amount} XP", new Color(0.75f, 0.5f, 1f), 0.9f);
+        Experience.Gain(amount);
+    }
+
+    private void OnLeveledUp(int level)
+    {
+        ApplyLevelStats();
+        Health.Restore();
+        FloatingText.Spawn(_controller, $"Nível {level}!", new Color(1f, 0.85f, 0.2f), 1.8f);
+
+        string message = $"Você alcançou o nível {level}!";
+        foreach (AbilityDefinition ability in Class.Abilities.Where(a => a.RequiredLevel == level))
+        {
+            message += $"\nNova habilidade: {ability.DisplayName}";
+        }
+
+        Announcer?.ShowMessage(message);
+    }
+
+    /// <summary>Max health and auto attack damage for the current level.</summary>
+    private void ApplyLevelStats()
+    {
+        int level = Experience.Level;
+        Health.SetMax(LevelCurve.Scale(Class.MaxHealth, Class.HealthPerLevel, level));
+        AutoAttack.SetDamage(
+            LevelCurve.Scale(Class.MinDamage, Class.DamagePerLevel, level),
+            LevelCurve.Scale(Class.MaxDamage, Class.DamagePerLevel, level));
     }
 
     private void OnChargeArrived()
@@ -261,10 +329,12 @@ public partial class PlayerCombat : Node
         DeathScreen?.ShowDeath();
     }
 
-    /// <summary>Puts the player where a save left them, with that health and resource.</summary>
-    public void LoadState(Vector3 position, float yaw, int health, float resource)
+    /// <summary>Puts the player where a save left them, with that level, health and resource.</summary>
+    public void LoadState(Vector3 position, float yaw, int level, int experience, int health, float resource)
     {
         _controller.Respawn(position, yaw);
+        Experience.Restore(level, experience);
+        ApplyLevelStats();
         Health.SetCurrent(health);
         Resource.SetCurrent(resource);
         CombatState.Reset();

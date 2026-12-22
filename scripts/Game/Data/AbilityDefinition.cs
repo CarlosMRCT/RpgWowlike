@@ -26,6 +26,9 @@ public partial class AbilityDefinition : Resource
     /// <summary>Short text for the placeholder icon, like "GH".</summary>
     [Export] public string IconText { get; set; } = "";
 
+    /// <summary>Hero level at which the ability is learned (1: from the start).</summary>
+    [Export(PropertyHint.Range, "1,100")] public int RequiredLevel { get; set; } = 1;
+
     [Export(PropertyHint.Range, "0,100")] public int ResourceCost { get; set; }
 
     /// <summary>Resource gained on use (Charge generates fury).</summary>
@@ -43,7 +46,7 @@ public partial class AbilityDefinition : Resource
 
     [Export] public AbilityEffect Effect { get; set; }
 
-    /// <summary>Number used by the effect (bonus damage, charge speed, heal percent).</summary>
+    /// <summary>Number used by the effect (bonus damage, charge speed, heal percent, damage).</summary>
     [Export] public float EffectValue { get; set; }
 
     /// <summary>
@@ -56,6 +59,7 @@ public partial class AbilityDefinition : Resource
     public AbilitySpec ToSpec() => new()
     {
         Id = Id,
+        RequiredLevel = RequiredLevel,
         ResourceCost = ResourceCost,
         CooldownSeconds = CooldownSeconds,
         TriggersGlobalCooldown = TriggersGlobalCooldown,

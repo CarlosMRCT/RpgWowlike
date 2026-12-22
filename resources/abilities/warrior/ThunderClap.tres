@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/Game/Data/AbilityDefinition.cs" id="1_ability"]
+
+[resource]
+script = ExtResource("1_ability")
+Id = "thunder_clap"
+DisplayName = "Trovoada"
+Description = "Golpeia o chão e causa 20 de dano a todos os inimigos a até 8 m. Não precisa de alvo."
+IconColor = Color(0.35, 0.6, 0.9, 1)
+IconText = "TR"
+RequiredLevel = 4
+ResourceCost = 20
+CooldownSeconds = 10.0
+MaxRange = 8.0
+Effect = 5
+EffectValue = 20.0
+Animation = "CombatMelee/Melee_2H_Attack_Spin"

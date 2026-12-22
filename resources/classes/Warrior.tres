@@ -5,6 +5,8 @@
 [ext_resource type="Resource" path="res://resources/abilities/warrior/HeroicStrike.tres" id="3_heroic_strike"]
 [ext_resource type="Resource" path="res://resources/abilities/warrior/Charge.tres" id="4_charge"]
 [ext_resource type="Resource" path="res://resources/abilities/warrior/VictoryShout.tres" id="5_victory_shout"]
+[ext_resource type="Resource" path="res://resources/abilities/warrior/MortalStrike.tres" id="6_mortal_strike"]
+[ext_resource type="Resource" path="res://resources/abilities/warrior/ThunderClap.tres" id="7_thunder_clap"]
 
 [resource]
 script = ExtResource("1_class")
@@ -22,5 +24,10 @@ MinDamage = 8
 MaxDamage = 12
 SwingSeconds = 2.0
 MeleeRange = 3.0
+MaxLevel = 5
+FirstLevelXp = 100
+XpIncreasePerLevel = 50
+HealthPerLevel = 20
+DamagePerLevel = 2
 GlobalCooldownSeconds = 1.5
-Abilities = Array[ExtResource("2_ability")]([ExtResource("3_heroic_strike"), ExtResource("4_charge"), ExtResource("5_victory_shout")])
+Abilities = Array[ExtResource("2_ability")]([ExtResource("3_heroic_strike"), ExtResource("4_charge"), ExtResource("5_victory_shout"), ExtResource("6_mortal_strike"), ExtResource("7_thunder_clap")])

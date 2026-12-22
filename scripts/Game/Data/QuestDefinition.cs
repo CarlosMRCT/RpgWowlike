@@ -22,6 +22,9 @@ public partial class QuestDefinition : Resource
 
     [Export(PropertyHint.Range, "1,100")] public int RequiredKills { get; set; } = 5;
 
+    /// <summary>Experience given when the quest is turned in.</summary>
+    [Export(PropertyHint.Range, "0,100000")] public int ExperienceReward { get; set; } = 150;
+
     /// <summary>One line describing the goal, shown under the offer text.</summary>
     [Export(PropertyHint.MultilineText)] public string ObjectiveText { get; set; } = "";
 

@@ -23,11 +23,14 @@ bg_color = Color(0.1, 0.7, 0.15, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBox_resource_fill"]
 bg_color = Color(0.78, 0.12, 0.1, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBox_xp_fill"]
+bg_color = Color(0.55, 0.3, 0.85, 1)
+
 [node name="PlayerFrame" type="PanelContainer"]
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 280.0
-offset_bottom = 104.0
+offset_bottom = 120.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBox_panel")
 script = ExtResource("1_frame")
@@ -90,5 +93,26 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 12
 text = "Fúria 0 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="XpBar" type="ProgressBar" parent="Margin/VBox"]
+custom_minimum_size = Vector2(240, 12)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBox_bar_bg")
+theme_override_styles/fill = SubResource("StyleBox_xp_fill")
+step = 0.0
+show_percentage = false
+
+[node name="Text" type="Label" parent="Margin/VBox/XpBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+text = "XP 0 / 100"
 horizontal_alignment = 1
 vertical_alignment = 1

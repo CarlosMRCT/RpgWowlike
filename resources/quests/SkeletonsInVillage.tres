@@ -9,6 +9,7 @@ Id = "skeletons_in_village"
 Title = "Esqueletos na vila"
 TargetEnemy = ExtResource("2_skeleton")
 RequiredKills = 5
+ExperienceReward = 150
 ObjectiveText = "Elimine 5 inimigos perto das árvores."
 OfferText = "Viajante, que bom ver alguém com uma espada! Há criaturas rondando as árvores da vila e ninguém mais se atreve a sair de casa. Pode nos ajudar?"
 InProgressText = "Ainda há inimigos perto das árvores. Volte quando tiver terminado."
