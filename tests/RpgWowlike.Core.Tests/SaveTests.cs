@@ -12,7 +12,7 @@ public class SaveSerializerTests
     private static SaveData Sample() => new()
     {
         SavedAtUtc = new DateTime(2026, 12, 22, 1, 0, 0, DateTimeKind.Utc),
-        Player = new PlayerSave { X = 1.5f, Y = 0.1f, Z = -8f, Yaw = 3.14f, Health = 80, Resource = 25.5f },
+        Player = new PlayerSave { X = 1.5f, Y = 0.1f, Z = -8f, Yaw = 3.14f, Health = 80, Resource = 25.5f, Level = 3, Experience = 40 },
         Quests = { new QuestSave { Id = "skeletons_in_village", State = QuestState.InProgress, Kills = 3 } },
     };
 
@@ -28,6 +28,8 @@ public class SaveSerializerTests
         Assert.Equal(3.14f, loaded.Player.Yaw);
         Assert.Equal(80, loaded.Player.Health);
         Assert.Equal(25.5f, loaded.Player.Resource);
+        Assert.Equal(3, loaded.Player.Level);
+        Assert.Equal(40, loaded.Player.Experience);
         QuestSave quest = Assert.Single(loaded.Quests);
         Assert.Equal("skeletons_in_village", quest.Id);
         Assert.Equal(QuestState.InProgress, quest.State);
@@ -44,7 +46,7 @@ public class SaveSerializerTests
     public void Unknown_fields_from_a_newer_feature_are_ignored()
     {
         const string json = """
-            { "Version": 1, "Player": { "Health": 50, "Level": 7 }, "Inventory": ["sword"] }
+            { "Version": 1, "Player": { "Health": 50, "Gold": 7 }, "Inventory": ["sword"] }
             """;
 
         SaveData loaded = SaveSerializer.FromJson(json)!;
@@ -59,6 +61,20 @@ public class SaveSerializerTests
 
         Assert.NotNull(loaded.Player);
         Assert.Empty(loaded.Quests);
+    }
+
+    [Fact]
+    public void Save_from_before_leveling_loads_at_level_1()
+    {
+        const string json = """
+            { "Version": 1, "Player": { "X": 2, "Health": 90, "Resource": 10 }, "Quests": [] }
+            """;
+
+        SaveData loaded = SaveSerializer.FromJson(json)!;
+
+        Assert.Equal(1, loaded.Player.Level);
+        Assert.Equal(0, loaded.Player.Experience);
+        Assert.Equal(90, loaded.Player.Health);
     }
 
     [Theory]

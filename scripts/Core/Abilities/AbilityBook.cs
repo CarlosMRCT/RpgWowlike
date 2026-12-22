@@ -36,6 +36,11 @@ public sealed class AbilityBook
     {
         AbilitySpec spec = Abilities[index];
 
+        if (context.Level < spec.RequiredLevel)
+        {
+            return AbilityStatus.NotLearned;
+        }
+
         if (!_cooldowns[index].IsReady)
         {
             return AbilityStatus.OnCooldown;

@@ -71,3 +71,16 @@ public class AbilityBookTests
         Assert.True(book.GlobalCooldown.IsReady);
     }
 }
+
+public class AbilityLevelTests
+{
+    [Fact]
+    public void Ability_is_not_learned_below_its_required_level()
+    {
+        var book = new AbilityBook(new[] { new AbilitySpec { Id = "mortal_strike", RequiredLevel = 2 } });
+
+        Assert.Equal(AbilityStatus.NotLearned, book.TryUse(0, new AbilityContext(false, 0f, 100, Level: 1)));
+        Assert.True(book.GlobalCooldown.IsReady);
+        Assert.Equal(AbilityStatus.Ready, book.Check(0, new AbilityContext(false, 0f, 100, Level: 2)));
+    }
+}

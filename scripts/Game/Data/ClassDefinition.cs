@@ -1,5 +1,6 @@
 using Godot;
 using RpgWowlike.Core.Combat;
+using RpgWowlike.Core.Progression;
 
 namespace RpgWowlike.Game.Data;
 
@@ -43,11 +44,34 @@ public partial class ClassDefinition : Resource
     /// <summary>Distance (center to center, in meters) at which auto attacks hit.</summary>
     [Export] public float MeleeRange { get; set; } = 3f;
 
+    /// <summary>Highest level the hero can reach.</summary>
+    [ExportGroup("Leveling")]
+    [Export(PropertyHint.Range, "1,100")] public int MaxLevel { get; set; } = 5;
+
+    /// <summary>Experience to go from level 1 to 2.</summary>
+    [Export(PropertyHint.Range, "1,100000")] public int FirstLevelXp { get; set; } = 100;
+
+    /// <summary>How much more each next level costs than the previous one.</summary>
+    [Export(PropertyHint.Range, "0,100000")] public int XpIncreasePerLevel { get; set; } = 50;
+
+    /// <summary>Max health gained per level above 1.</summary>
+    [Export(PropertyHint.Range, "0,1000")] public int HealthPerLevel { get; set; } = 20;
+
+    /// <summary>Added to both minimum and maximum auto attack damage per level above 1.</summary>
+    [Export(PropertyHint.Range, "0,100")] public int DamagePerLevel { get; set; } = 2;
+
     [ExportGroup("Abilities")]
     [Export] public float GlobalCooldownSeconds { get; set; } = 1.5f;
 
     /// <summary>In action bar order: the first one goes on key 1.</summary>
     [Export] public Godot.Collections.Array<AbilityDefinition> Abilities { get; set; } = new();
+
+    public LevelCurve ToLevelCurve() => new()
+    {
+        MaxLevel = MaxLevel,
+        FirstLevelXp = FirstLevelXp,
+        XpIncreasePerLevel = XpIncreasePerLevel,
+    };
 
     public ResourceRules ToResourceRules() => new()
     {

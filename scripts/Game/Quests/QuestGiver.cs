@@ -80,7 +80,7 @@ public partial class QuestGiver : StaticBody3D, IInteractable
             case QuestState.Available:
                 dialog.Open(
                     title,
-                    $"{data.OfferText}\n\nObjetivo: {data.ObjectiveText}",
+                    $"{data.OfferText}\n\nObjetivo: {data.ObjectiveText}{RewardLine()}",
                     new DialogOption("Aceitar", () =>
                     {
                         player.QuestLog.Add(Quest);
@@ -117,13 +117,16 @@ public partial class QuestGiver : StaticBody3D, IInteractable
             return;
         }
 
-        // No reward yet: just the NPC's thanks.
         _animator?.PlayAction(ThanksAnimation);
         player.Dialog.Open(
             $"{DisplayName}: {Quest.Title} (concluída)",
-            QuestDefinition.CompletionText,
+            $"{QuestDefinition.CompletionText}{RewardLine()}",
             new DialogOption("Fechar"));
+        player.QuestLog.Combat.GainExperience(QuestDefinition.ExperienceReward);
     }
+
+    private string RewardLine() =>
+        QuestDefinition.ExperienceReward > 0 ? $"\nRecompensa: {QuestDefinition.ExperienceReward} de experiência" : "";
 
     private void UpdateMarker()
     {

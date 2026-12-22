@@ -14,25 +14,19 @@ public sealed class AutoAttack
 
     public AutoAttack(int minDamage, int maxDamage, float swingSeconds, Random random)
     {
-        if (minDamage < 0 || maxDamage < minDamage)
-        {
-            throw new ArgumentException("Damage range must satisfy 0 <= min <= max.");
-        }
-
+        SetDamage(minDamage, maxDamage);
         if (swingSeconds <= 0f)
         {
             throw new ArgumentOutOfRangeException(nameof(swingSeconds), swingSeconds, "Swing time must be positive.");
         }
 
-        MinDamage = minDamage;
-        MaxDamage = maxDamage;
         SwingSeconds = swingSeconds;
         _random = random;
     }
 
-    public int MinDamage { get; }
+    public int MinDamage { get; private set; }
 
-    public int MaxDamage { get; }
+    public int MaxDamage { get; private set; }
 
     public float SwingSeconds { get; }
 
@@ -40,6 +34,18 @@ public sealed class AutoAttack
     public int QueuedBonus { get; private set; }
 
     public bool HasQueuedBonus => QueuedBonus > 0;
+
+    /// <summary>Changes the damage range (it grows with the hero's level).</summary>
+    public void SetDamage(int minDamage, int maxDamage)
+    {
+        if (minDamage < 0 || maxDamage < minDamage)
+        {
+            throw new ArgumentException("Damage range must satisfy 0 <= min <= max.");
+        }
+
+        MinDamage = minDamage;
+        MaxDamage = maxDamage;
+    }
 
     public void QueueBonus(int bonus)
     {

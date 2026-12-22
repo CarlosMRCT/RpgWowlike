@@ -8,6 +8,9 @@ public sealed record AbilitySpec
 {
     public string Id { get; init; } = "";
 
+    /// <summary>Hero level at which the ability is learned (1: known from the start).</summary>
+    public int RequiredLevel { get; init; } = 1;
+
     public int ResourceCost { get; init; }
 
     /// <summary>Own cooldown in seconds (0 means only the global cooldown applies).</summary>

@@ -67,6 +67,8 @@ public partial class SaveSystem : Node
                 Yaw = body.GlobalRotation.Y,
                 Health = Player.Health.Current,
                 Resource = Player.Resource.Current,
+                Level = Player.Experience.Level,
+                Experience = Player.Experience.Xp,
             },
         };
 
@@ -84,7 +86,7 @@ public partial class SaveSystem : Node
     private void Apply(SaveData data)
     {
         PlayerSave player = data.Player;
-        Player.LoadState(new Vector3(player.X, player.Y, player.Z), player.Yaw, player.Health, player.Resource);
+        Player.LoadState(new Vector3(player.X, player.Y, player.Z), player.Yaw, player.Level, player.Experience, player.Health, player.Resource);
 
         foreach (QuestGiver giver in QuestGivers())
         {

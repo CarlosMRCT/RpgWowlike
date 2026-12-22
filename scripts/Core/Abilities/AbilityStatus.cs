@@ -4,6 +4,7 @@ namespace RpgWowlike.Core.Abilities;
 public enum AbilityStatus
 {
     Ready,
+    NotLearned,
     OnCooldown,
     OnGlobalCooldown,
     AlreadyActive,
@@ -16,10 +17,12 @@ public enum AbilityStatus
 /// <summary>
 /// What the ability checks need to know about the situation at the moment of use.
 /// <paramref name="IsAlreadyActive"/> covers effects that cannot stack, like a Heroic Strike
-/// already waiting for the next swing.
+/// already waiting for the next swing. <paramref name="Level"/> is the hero's level, compared
+/// with each ability's required level.
 /// </summary>
 public readonly record struct AbilityContext(
     bool HasTarget,
     float DistanceToTarget,
     int AvailableResource,
-    bool IsAlreadyActive = false);
+    bool IsAlreadyActive = false,
+    int Level = 1);

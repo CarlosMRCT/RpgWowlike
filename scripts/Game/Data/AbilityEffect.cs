@@ -16,4 +16,10 @@ public enum AbilityEffect
 
     /// <summary>Heals EffectValue percent of maximum health (Victory Shout).</summary>
     HealPercentOfMaxHealth,
+
+    /// <summary>Deals EffectValue damage to the target right away (Mortal Strike).</summary>
+    DirectDamage,
+
+    /// <summary>Deals EffectValue damage to every enemy within MaxRange meters of the player (Thunder Clap).</summary>
+    AreaDamage,
 }

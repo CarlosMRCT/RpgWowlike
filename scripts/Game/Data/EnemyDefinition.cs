@@ -42,6 +42,9 @@ public partial class EnemyDefinition : Resource
 
     [Export(PropertyHint.Range, "0.1,10,0.1")] public float SwingSeconds { get; set; } = 2f;
 
+    /// <summary>Experience the player gets for killing one.</summary>
+    [Export(PropertyHint.Range, "0,10000")] public int ExperienceReward { get; set; } = 20;
+
     /// <summary>How long the body lies on the ground before disappearing.</summary>
     [ExportGroup("Death")]
     [Export(PropertyHint.Range, "0,30,0.1")] public float CorpseSeconds { get; set; } = 2f;

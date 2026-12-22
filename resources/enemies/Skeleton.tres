@@ -17,5 +17,6 @@ AttackRange = 2.0
 MinDamage = 6
 MaxDamage = 10
 SwingSeconds = 2.0
+ExperienceReward = 20
 CorpseSeconds = 2.0
 RespawnSeconds = 20.0

@@ -20,7 +20,7 @@ public sealed class Health
         Current = max;
     }
 
-    public int Max { get; }
+    public int Max { get; private set; }
 
     public int Current { get; private set; }
 
@@ -84,6 +84,32 @@ public sealed class Health
         }
 
         Current = Max;
+        Changed?.Invoke();
+    }
+
+    /// <summary>
+    /// Changes the maximum (on level up). Current health keeps the same amount of damage
+    /// taken, never below 1 for a living unit; a dead unit stays dead.
+    /// </summary>
+    public void SetMax(int max)
+    {
+        if (max <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(max), max, "Max health must be positive.");
+        }
+
+        if (max == Max)
+        {
+            return;
+        }
+
+        int missing = Max - Current;
+        Max = max;
+        if (!IsDead)
+        {
+            Current = Math.Clamp(max - missing, 1, max);
+        }
+
         Changed?.Invoke();
     }
 

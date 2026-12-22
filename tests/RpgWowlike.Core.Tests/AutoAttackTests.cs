@@ -44,3 +44,16 @@ public class AutoAttackTests
         }
     }
 }
+
+public class AutoAttackDamageTests
+{
+    [Fact]
+    public void New_damage_range_applies_to_the_next_swing()
+    {
+        var attack = new RpgWowlike.Core.Combat.AutoAttack(8, 12, 2f, new System.Random(1));
+
+        attack.SetDamage(20, 20);
+
+        Assert.Equal(20, attack.Tick(0f, targetInRange: true)!.Value.Damage);
+    }
+}

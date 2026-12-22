@@ -12,6 +12,7 @@ public partial class AbilityButton : Button
 {
     private static readonly Color OutOfRangeTint = new(1f, 0.25f, 0.25f);
     private static readonly Color NoResourceTint = new(0.3f, 0.35f, 1f);
+    private static readonly Color NotLearnedTint = new(0.25f, 0.25f, 0.25f);
 
     private ColorRect _iconColor = null!;
     private Label _iconText = null!;
@@ -21,6 +22,7 @@ public partial class AbilityButton : Button
     private Label _hotkey = null!;
     private Label _cost = null!;
     private Panel _activeBorder = null!;
+    private int _requiredLevel = 1;
 
     public override void _Ready()
     {
@@ -42,6 +44,7 @@ public partial class AbilityButton : Button
         _iconTexture.Visible = ability.Icon != null;
         _hotkey.Text = hotkey;
         _cost.Text = ability.ResourceCost > 0 ? ability.ResourceCost.ToString() : "";
+        _requiredLevel = ability.RequiredLevel;
 
         string details = ability.ResourceCost > 0 ? $"{ability.ResourceCost} de {resourceName}" : "Sem custo";
         if (ability.CooldownSeconds > 0f)
@@ -49,12 +52,26 @@ public partial class AbilityButton : Button
             details += $"   Recarga: {ability.CooldownSeconds:0.#} s";
         }
 
-        TooltipText = $"{ability.DisplayName}\n{details}\n{ability.Description}";
+        string learned = ability.RequiredLevel > 1 ? $"\nAprendida no nível {ability.RequiredLevel}." : "";
+        TooltipText = $"{ability.DisplayName}\n{details}\n{ability.Description}{learned}";
     }
 
     /// <param name="showSeconds">False during the global cooldown, which only shows the sweep (like WoW).</param>
     public void Refresh(AbilityStatus status, Cooldown cooldown, bool showSeconds)
     {
+        if (status == AbilityStatus.NotLearned)
+        {
+            // Dark slot with the level it unlocks at, so the player knows what is coming.
+            _sweep.FractionRemaining = 0f;
+            _cooldownText.Visible = true;
+            _cooldownText.Text = $"Nv {_requiredLevel}";
+            _iconColor.Modulate = NotLearnedTint;
+            _iconTexture.Modulate = NotLearnedTint;
+            _hotkey.Modulate = NotLearnedTint;
+            _activeBorder.Visible = false;
+            return;
+        }
+
         _sweep.FractionRemaining = cooldown.FractionRemaining;
         _cooldownText.Visible = showSeconds && !cooldown.IsReady;
         if (_cooldownText.Visible)

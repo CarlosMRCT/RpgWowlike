@@ -44,6 +44,12 @@ public sealed class PlayerSave
 
     /// <summary>Fury, mana or energy (one value, the rules depend on the class).</summary>
     public float Resource { get; set; }
+
+    /// <summary>Hero level. Saves made before leveling existed load at level 1.</summary>
+    public int Level { get; set; } = 1;
+
+    /// <summary>Experience inside the current level (0 in older saves).</summary>
+    public int Experience { get; set; }
 }
 
 /// <summary>One quest's progress, matched to the quest by <see cref="Id"/>.</summary>
