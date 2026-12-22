@@ -139,3 +139,42 @@ public class HealthTests
         Assert.Equal(2, deaths);
     }
 }
+
+public class HealthMaxTests
+{
+    [Fact]
+    public void Raising_max_keeps_the_damage_taken()
+    {
+        var health = new Health(200);
+        health.TakeDamage(50);
+
+        health.SetMax(220);
+
+        Assert.Equal(220, health.Max);
+        Assert.Equal(170, health.Current);
+    }
+
+    [Fact]
+    public void Lowering_max_never_kills()
+    {
+        var health = new Health(200);
+        health.TakeDamage(150);
+
+        health.SetMax(40);
+
+        Assert.Equal(1, health.Current);
+        Assert.False(health.IsDead);
+    }
+
+    [Fact]
+    public void Restore_after_raising_max_fills_the_new_max()
+    {
+        var health = new Health(100);
+        health.SetMax(140);
+        health.TakeDamage(10);
+
+        health.Restore();
+
+        Assert.Equal(140, health.Current);
+    }
+}
