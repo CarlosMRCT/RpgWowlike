@@ -70,6 +70,9 @@ public sealed class ResourcePool
     /// <summary>Back to the start value (used on respawn).</summary>
     public void Reset() => Set(Rules.StartValue);
 
+    /// <summary>Sets the value when loading a save (kept between 0 and Max).</summary>
+    public void SetCurrent(float value) => Set(value);
+
     private void Set(float value)
     {
         value = Math.Clamp(value, 0f, Rules.Max);

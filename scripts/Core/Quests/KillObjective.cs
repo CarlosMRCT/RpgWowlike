@@ -41,4 +41,7 @@ public sealed class KillObjective
         Count++;
         return true;
     }
+
+    /// <summary>Sets the kill count when loading a save (kept between 0 and <see cref="Required"/>).</summary>
+    public void Restore(int count) => Count = Math.Clamp(count, 0, Required);
 }

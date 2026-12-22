@@ -81,6 +81,31 @@ public sealed class Quest
         return true;
     }
 
+    /// <summary>
+    /// Puts the quest back where a save left it. The kill count is kept within the goal and
+    /// the state is corrected to match it (an "in progress" quest with every kill is ready
+    /// to turn in; an available quest has no kills), so a hand-edited save cannot break it.
+    /// </summary>
+    public void Restore(QuestState state, int kills)
+    {
+        Objective.Restore(state == QuestState.Available ? 0 : kills);
+        if (state == QuestState.InProgress && Objective.IsComplete)
+        {
+            state = QuestState.ReadyToTurnIn;
+        }
+        else if (state == QuestState.ReadyToTurnIn && !Objective.IsComplete)
+        {
+            state = QuestState.InProgress;
+        }
+        else if (state == QuestState.Completed)
+        {
+            Objective.Restore(Objective.Required);
+        }
+
+        ProgressChanged?.Invoke();
+        SetState(state);
+    }
+
     private void SetState(QuestState state)
     {
         State = state;

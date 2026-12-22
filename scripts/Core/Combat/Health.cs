@@ -87,6 +87,19 @@ public sealed class Health
         Changed?.Invoke();
     }
 
+    /// <summary>Sets health when loading a save. Kept between 1 and Max: a save never loads a dead hero.</summary>
+    public void SetCurrent(int value)
+    {
+        value = Math.Clamp(value, 1, Max);
+        if (value == Current)
+        {
+            return;
+        }
+
+        Current = value;
+        Changed?.Invoke();
+    }
+
     private static void ThrowIfNegative(int amount)
     {
         if (amount < 0)
