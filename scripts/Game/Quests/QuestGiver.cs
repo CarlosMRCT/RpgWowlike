@@ -14,6 +14,9 @@ namespace RpgWowlike.Game.Quests;
 /// </summary>
 public partial class QuestGiver : StaticBody3D, IInteractable
 {
+    /// <summary>Scene-tree group of every quest NPC (the save system looks them up here).</summary>
+    public const string Group = "quest_giver";
+
     [Export] public string DisplayName { get; set; } = "Aldeão";
 
     [Export] public QuestDefinition QuestDefinition { get; set; } = null!;
@@ -41,6 +44,7 @@ public partial class QuestGiver : StaticBody3D, IInteractable
     public override void _Ready()
     {
         AddToGroup(IInteractable.Group);
+        AddToGroup(Group);
         GetNode<Label3D>("Nameplate").Text = DisplayName;
         _marker = GetNode<Label3D>("QuestMarker");
         _markerBaseY = _marker.Position.Y;

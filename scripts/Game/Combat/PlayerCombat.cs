@@ -261,6 +261,15 @@ public partial class PlayerCombat : Node
         DeathScreen?.ShowDeath();
     }
 
+    /// <summary>Puts the player where a save left them, with that health and resource.</summary>
+    public void LoadState(Vector3 position, float yaw, int health, float resource)
+    {
+        _controller.Respawn(position, yaw);
+        Health.SetCurrent(health);
+        Resource.SetCurrent(resource);
+        CombatState.Reset();
+    }
+
     private void OnRespawned()
     {
         Node3D? point = RespawnPoint;

@@ -77,8 +77,8 @@ public partial class ThirdPersonCamera : Node3D
 
     public override void _Notification(int what)
     {
-        // Alt+Tab while rotating: give the cursor back.
-        if (what == NotificationWMWindowFocusOut)
+        // Alt+Tab or the pause menu opening while rotating: give the cursor back.
+        if (what == NotificationWMWindowFocusOut || what == NotificationPaused)
         {
             StopRotating();
         }
