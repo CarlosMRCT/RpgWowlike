@@ -13,3 +13,4 @@ CooldownSeconds = 30.0
 MaxRange = 0.0
 Effect = 3
 EffectValue = 25.0
+Animation = "Simulation/Cheering"

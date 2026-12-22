@@ -9,16 +9,33 @@ animation = &"Movement/Walking_A"
 [sub_resource type="AnimationNodeAnimation" id="Anim_run"]
 animation = &"Movement/Running_A"
 
-[sub_resource type="AnimationNodeBlendSpace1D" id="BlendSpace_move"]
+[sub_resource type="AnimationNodeAnimation" id="Anim_walk_back"]
+animation = &"MovementAdvanced/Walking_Backwards"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_strafe_left"]
+animation = &"MovementAdvanced/Running_Strafe_Left"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_strafe_right"]
+animation = &"MovementAdvanced/Running_Strafe_Right"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="BlendSpace_move"]
 blend_point_0/node = SubResource("Anim_idle")
-blend_point_0/pos = 0.0
+blend_point_0/pos = Vector2(0, 0)
 blend_point_1/node = SubResource("Anim_walk")
-blend_point_1/pos = 1.5
+blend_point_1/pos = Vector2(0, 1.5)
 blend_point_2/node = SubResource("Anim_run")
-blend_point_2/pos = 5.0
-max_space = 8.0
-snap = 0.1
-value_label = "speed (m/s)"
+blend_point_2/pos = Vector2(0, 7)
+blend_point_3/node = SubResource("Anim_walk_back")
+blend_point_3/pos = Vector2(0, -4.2)
+blend_point_4/node = SubResource("Anim_strafe_left")
+blend_point_4/pos = Vector2(-7, 0)
+blend_point_5/node = SubResource("Anim_strafe_right")
+blend_point_5/pos = Vector2(7, 0)
+min_space = Vector2(-8, -8)
+max_space = Vector2(8, 8)
+snap = Vector2(0.1, 0.1)
+x_label = "right (m/s)"
+y_label = "forward (m/s)"
 
 [sub_resource type="AnimationNodeAnimation" id="Anim_jump_start"]
 animation = &"Movement/Jump_Start"
@@ -31,6 +48,17 @@ animation = &"Movement/Jump_Land"
 
 [sub_resource type="AnimationNodeAnimation" id="Anim_death"]
 animation = &"General/Death_A"
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_spawn"]
+animation = &"General/Idle_A"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_spawn_move"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="T_spawn_death"]
+xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="T_start_move"]
 advance_mode = 2
@@ -93,12 +121,23 @@ states/Land/node = SubResource("Anim_land")
 states/Land/position = Vector2(500, 340)
 states/Death/node = SubResource("Anim_death")
 states/Death/position = Vector2(300, 420)
+states/Spawn/node = SubResource("Anim_spawn")
+states/Spawn/position = Vector2(100, 420)
 states/End/position = Vector2(900, 420)
-transitions = ["Start", "Move", SubResource("T_start_move"), "Move", "JumpStart", SubResource("T_move_jump"), "Move", "Fall", SubResource("T_move_fall"), "JumpStart", "Fall", SubResource("T_jump_fall"), "JumpStart", "Move", SubResource("T_jump_move"), "JumpStart", "Land", SubResource("T_jump_land"), "Fall", "Move", SubResource("T_fall_move"), "Fall", "Land", SubResource("T_fall_land"), "Land", "Move", SubResource("T_land_move"), "Land", "JumpStart", SubResource("T_land_jump"), "Land", "Fall", SubResource("T_land_fall"), "Move", "Death", SubResource("T_move_death"), "JumpStart", "Death", SubResource("T_jump_death"), "Fall", "Death", SubResource("T_fall_death"), "Land", "Death", SubResource("T_land_death")]
+transitions = ["Start", "Move", SubResource("T_start_move"), "Move", "JumpStart", SubResource("T_move_jump"), "Move", "Fall", SubResource("T_move_fall"), "JumpStart", "Fall", SubResource("T_jump_fall"), "JumpStart", "Move", SubResource("T_jump_move"), "JumpStart", "Land", SubResource("T_jump_land"), "Fall", "Move", SubResource("T_fall_move"), "Fall", "Land", SubResource("T_fall_land"), "Land", "Move", SubResource("T_land_move"), "Land", "JumpStart", SubResource("T_land_jump"), "Land", "Fall", SubResource("T_land_fall"), "Move", "Death", SubResource("T_move_death"), "JumpStart", "Death", SubResource("T_jump_death"), "Fall", "Death", SubResource("T_fall_death"), "Land", "Death", SubResource("T_land_death"), "Spawn", "Move", SubResource("T_spawn_move"), "Spawn", "Death", SubResource("T_spawn_death")]
 
-[sub_resource type="AnimationNodeAnimation" id="Anim_attack"]
+[sub_resource type="AnimationNodeAnimation" id="Anim_hit"]
+animation = &"General/Hit_A"
 
-[sub_resource type="AnimationNodeOneShot" id="OneShot_attack"]
+[sub_resource type="AnimationNodeOneShot" id="OneShot_hit"]
+filter_enabled = true
+filters = ["Rig_Medium/Skeleton3D:chest", "Rig_Medium/Skeleton3D:hand.l", "Rig_Medium/Skeleton3D:hand.r", "Rig_Medium/Skeleton3D:handslot.l", "Rig_Medium/Skeleton3D:handslot.r", "Rig_Medium/Skeleton3D:head", "Rig_Medium/Skeleton3D:lowerarm.l", "Rig_Medium/Skeleton3D:lowerarm.r", "Rig_Medium/Skeleton3D:spine", "Rig_Medium/Skeleton3D:upperarm.l", "Rig_Medium/Skeleton3D:upperarm.r", "Rig_Medium/Skeleton3D:wrist.l", "Rig_Medium/Skeleton3D:wrist.r"]
+fadein_time = 0.05
+fadeout_time = 0.2
+
+[sub_resource type="AnimationNodeAnimation" id="Anim_action"]
+
+[sub_resource type="AnimationNodeOneShot" id="OneShot_action"]
 filter_enabled = true
 filters = ["Rig_Medium/Skeleton3D:chest", "Rig_Medium/Skeleton3D:hand.l", "Rig_Medium/Skeleton3D:hand.r", "Rig_Medium/Skeleton3D:handslot.l", "Rig_Medium/Skeleton3D:handslot.r", "Rig_Medium/Skeleton3D:head", "Rig_Medium/Skeleton3D:lowerarm.l", "Rig_Medium/Skeleton3D:lowerarm.r", "Rig_Medium/Skeleton3D:spine", "Rig_Medium/Skeleton3D:upperarm.l", "Rig_Medium/Skeleton3D:upperarm.r", "Rig_Medium/Skeleton3D:wrist.l", "Rig_Medium/Skeleton3D:wrist.r"]
 fadein_time = 0.1
@@ -108,9 +147,13 @@ fadeout_time = 0.2
 graph_offset = Vector2(-200, 0)
 nodes/Locomotion/node = SubResource("StateMachine_locomotion")
 nodes/Locomotion/position = Vector2(0, 100)
-nodes/AttackAnimation/node = SubResource("Anim_attack")
-nodes/AttackAnimation/position = Vector2(0, 300)
-nodes/Attack/node = SubResource("OneShot_attack")
-nodes/Attack/position = Vector2(250, 120)
-nodes/output/position = Vector2(500, 120)
-node_connections = [&"Attack", 0, &"Locomotion", &"Attack", 1, &"AttackAnimation", &"output", 0, &"Attack"]
+nodes/HitAnimation/node = SubResource("Anim_hit")
+nodes/HitAnimation/position = Vector2(0, 300)
+nodes/Hit/node = SubResource("OneShot_hit")
+nodes/Hit/position = Vector2(250, 120)
+nodes/ActionAnimation/node = SubResource("Anim_action")
+nodes/ActionAnimation/position = Vector2(250, 320)
+nodes/Action/node = SubResource("OneShot_action")
+nodes/Action/position = Vector2(500, 120)
+nodes/output/position = Vector2(750, 120)
+node_connections = [&"Hit", 0, &"Locomotion", &"Hit", 1, &"HitAnimation", &"Action", 0, &"Hit", &"Action", 1, &"ActionAnimation", &"output", 0, &"Action"]

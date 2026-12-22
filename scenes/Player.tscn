@@ -23,6 +23,8 @@
 [ext_resource type="AnimationNodeBlendTree" path="res://resources/animation/HumanoidAnimationTree.tres" id="21_anim_tree"]
 [ext_resource type="Script" path="res://scripts/Game/Animation/CharacterAnimator.cs" id="22_animator"]
 [ext_resource type="AnimationLibrary" path="res://assets/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_CombatMelee.glb" id="23_anim_melee"]
+[ext_resource type="AnimationLibrary" uid="uid://dq5uubkrhtm76" path="res://assets/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_MovementAdvanced.glb" id="40_anim_movementadvanced"]
+[ext_resource type="AnimationLibrary" uid="uid://bupw8dad0eiy4" path="res://assets/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_Simulation.glb" id="41_anim_simulation"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -62,7 +64,9 @@ root_node = NodePath("../Model")
 libraries = {
 &"General": ExtResource("19_anim_general"),
 &"Movement": ExtResource("20_anim_movement"),
-&"CombatMelee": ExtResource("23_anim_melee")
+&"CombatMelee": ExtResource("23_anim_melee"),
+&"MovementAdvanced": ExtResource("40_anim_movementadvanced"),
+&"Simulation": ExtResource("41_anim_simulation")
 }
 
 [node name="AnimationTree" type="AnimationTree" parent="." node_paths=PackedStringArray("Body")]

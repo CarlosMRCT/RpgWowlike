@@ -16,3 +16,4 @@ MinRange = 8.0
 MaxRange = 25.0
 Effect = 2
 EffectValue = 30.0
+Animation = "CombatMelee/Melee_1H_Attack_Jump_Chop"
